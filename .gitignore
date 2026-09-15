@@ -1,0 +1,7 @@
+.venv/
+shots/
+.DS_Store
+.bake-cache/
+BRIEF.md
+.claude/
+__pycache__/
