@@ -23,38 +23,52 @@
 
 <main>
 
-<section class="intro">
-  <h1>Thomas Lin <span>works on software, machine learning infrastructure and applied geospatial ML.</span></h1>
-  <p>Studying applied mathematics + computer science and geophysics at Brown, class of ’28.</p>
+<section class="grid hero">
+  <div class="block intro">
+    <h1>Thomas Lin <span>works on software, machine learning infrastructure and applied geospatial ML.</span></h1>
+  </div>
+  <div class="block study">
+    <h2 class="label">Studying</h2>
+    <p>Applied mathematics + computer science and geophysics</p>
+    <p class="big">Brown ’28</p>
+  </div>
+  <div class="block dark" id="contact">
+    <h2 class="label">Contact</h2>
+    <p class="contact">
+      <a href="mailto:thomas_lin@brown.edu">thomas_lin@brown.edu</a>
+      <a href="https://github.com/thomaslin312">GitHub</a>
+      <a href="https://www.linkedin.com/in/thomaslin312">LinkedIn</a>
+    </p>
+  </div>
 </section>
 
 <section id="work" aria-labelledby="h-work">
-  <h2 class="label" id="h-work">Work</h2>
-  <ul class="rows">
-    <li><span class="what">RWE</span><span class="when">2026</span>
-      <span class="desc">Machine learning infrastructure, deep learning, NLP and wind energy modeling</span></li>
-    <li><span class="what">Kumi Analytics</span><span class="when">2025</span>
-      <span class="desc">Geospatial machine learning, foundation models and geospatial software</span></li>
-    <li><span class="what">Wilhelmus Lab</span><span class="when">2025</span>
-      <span class="desc">Ice floe tracking, automation and algorithms</span></li>
-    <li><span class="what">AceLX <span class="aside">Founding engineer</span></span><span class="when">2024</span>
-      <span class="desc">RAG and software engineering</span></li>
+  <h2 class="heading" id="h-work">Work</h2>
+  <ul class="grid cols-4">
+    <li class="block card"><span class="when">2026</span><h3>RWE</h3><p>Machine learning infrastructure, deep learning, NLP and wind energy modeling</p></li>
+    <li class="block card"><span class="when">2025</span><h3>Kumi Analytics</h3><p>Geospatial machine learning, foundation models and geospatial software</p></li>
+    <li class="block card"><span class="when">2025</span><h3>Wilhelmus Lab</h3><p>Ice floe tracking, automation and algorithms</p></li>
+    <li class="block card"><span class="when">2024</span><h3>AceLX <span class="aside">Founding engineer</span></h3><p>RAG and software engineering</p></li>
   </ul>
 </section>
 
 <section id="projects" aria-labelledby="h-projects">
-  <h2 class="label" id="h-projects">Projects</h2>
-
-  <article class="project" aria-labelledby="p1">
-    <header>
-      <h3 id="p1">GeoRange IO</h3>
-      <p class="links"><a href="https://github.com/thomaslin312/georange-io">Source</a><a href="https://pypi.org/project/georange-io/">PyPI</a></p>
-    </header>
-    <p class="lede">Reads remote cloud-optimised GeoTIFFs along a shape instead of a bounding box.</p>
-    <p>If what you want is a flight path, a transmission corridor, or a river, a bounding box is mostly bytes you paid for and threw away. This plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and decodes DEFLATE partially from indexed mid-stream checkpoints.</p>
-    <p>Against tuned GDAL on live AWS Sentinel-2: 51% fewer bytes over the wire, 89% with precomputed indexes, 2.7× faster single-threaded and 15× in parallel — and byte-identical output across more than 15,000 reads, which was the part worth proving.</p>
-    <p class="tags">C++ core · Python library · Open source</p>
-    <figure>
+  <h2 class="heading" id="h-projects">Projects</h2>
+  <div class="grid">
+  <article class="block project" aria-labelledby="p1">
+    <div class="project-head">
+      <div>
+        <h3 id="p1">GeoRange IO</h3>
+        <p class="lede">Reads remote cloud-optimised GeoTIFFs along a shape instead of a bounding box.</p>
+        <ul class="tags"><li>C++ core</li><li>Python library</li><li>Open source</li></ul>
+        <p class="links"><a href="https://github.com/thomaslin312/georange-io">Source</a><a href="https://pypi.org/project/georange-io/">PyPI</a></p>
+      </div>
+      <div class="prose">
+        <p>If what you want is a flight path, a transmission corridor, or a river, a bounding box is mostly bytes you paid for and threw away. This plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and decodes DEFLATE partially from indexed mid-stream checkpoints.</p>
+        <p>Against tuned GDAL on live AWS Sentinel-2: 51% fewer bytes over the wire, 89% with precomputed indexes, 2.7× faster single-threaded and 15× in parallel — and byte-identical output across more than 15,000 reads, which was the part worth proving.</p>
+      </div>
+    </div>
+    <figure class="demo">
       <canvas id="tileCanvas" aria-label="Draw a route across a tiled raster to compare bytes fetched"></canvas>
       <figcaption>
         <div class="readout is-empty" id="tileReadout">
@@ -73,17 +87,20 @@
       </figcaption>
     </figure>
   </article>
-
-  <article class="project" aria-labelledby="p2">
-    <header>
-      <h3 id="p2">floodline</h3>
-      <p class="links"><a href="https://floodline.app">Live demo</a><a href="https://github.com/thomaslin312/floodline">Source</a></p>
-    </header>
-    <p class="lede">A lidar DEM and a single river-gauge reading in; flood extent, depth, and expected loss out.</p>
-    <p>Stage is routed through the terrain with a HAND formulation in a numba core, then depth becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
-    <p>Validated across 16 watersheds nationally against 1,287 surveyed high-water marks. Terrain routing runs sub-second; fetching the DEM is what actually costs time, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
-    <p class="tags">Python, numba · FastAPI, PostGIS · Docker Compose</p>
-    <figure>
+  <article class="block project" aria-labelledby="p2">
+    <div class="project-head">
+      <div>
+        <h3 id="p2">floodline</h3>
+        <p class="lede">A lidar DEM and a single river-gauge reading in; flood extent, depth, and expected loss out.</p>
+        <ul class="tags"><li>Python, numba</li><li>FastAPI, PostGIS</li><li>Docker Compose</li></ul>
+        <p class="links"><a href="https://floodline.app">Live demo</a><a href="https://github.com/thomaslin312/floodline">Source</a></p>
+      </div>
+      <div class="prose">
+        <p>Stage is routed through the terrain with a HAND formulation in a numba core, then depth becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
+        <p>Validated across 16 watersheds nationally against 1,287 surveyed high-water marks. Terrain routing runs sub-second; fetching the DEM is what actually costs time, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
+      </div>
+    </div>
+    <figure class="demo">
       <canvas id="floodCanvas" class="map" aria-label="Whiteoak Bayou in Houston, flooding as discharge at the gauge rises"></canvas>
       <figcaption>
         <div class="readout">
@@ -101,15 +118,19 @@
       </figcaption>
     </figure>
   </article>
-
-  <article class="project" aria-labelledby="p3">
-    <header>
-      <h3 id="p3">Tail-weighted downscaling</h3>
-    </header>
-    <p class="lede">State-of-the-art weather models are trained for the average day, so they miss the extremes that matter most.</p>
-    <p>A physics-informed approach: a two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5). Extreme-event CRPS, which scores the whole predicted distribution against what was observed, improves 7%, from 0.858 to 0.799, for a deliberate cost in overall RMSE (1.31 to 1.48&thinsp;K).</p>
-    <p class="tags">Residual diffusion · ERA5 → HRRR · Slurm, Oscar</p>
-    <figure>
+  <article class="block project" aria-labelledby="p3">
+    <div class="project-head">
+      <div>
+        <h3 id="p3">Tail-weighted downscaling</h3>
+        <p class="lede">State-of-the-art weather models are trained for the average day, so they miss the extremes that matter most.</p>
+        <ul class="tags"><li>Residual diffusion</li><li>ERA5 → HRRR</li><li>Slurm, Oscar</li></ul>
+        
+      </div>
+      <div class="prose">
+        <p>A physics-informed approach: a two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5). Extreme-event CRPS, which scores the whole predicted distribution against what was observed, improves 7%, from 0.858 to 0.799, for a deliberate cost in overall RMSE (1.31 to 1.48&thinsp;K).</p>
+      </div>
+    </div>
+    <figure class="demo">
       <canvas id="tailCanvas" aria-label="Standard and tail-weighted models compared: extreme-event CRPS falls, overall RMSE rises"></canvas>
       <figcaption>
         <div class="readout">
@@ -127,26 +148,18 @@
       </figcaption>
     </figure>
   </article>
+  </div>
 </section>
 
 <section id="record" aria-labelledby="h-record">
-  <h2 class="label" id="h-record">Competitions</h2>
-  <ul class="rows">
-    <li><span class="what">International Geography Olympiad</span><span class="when">Gold medal · 4th place</span></li>
-    <li><span class="what">AWS DeepRacer</span><span class="when">World runner-up</span></li>
-    <li><span class="what">MIT Energy and Climate Hack</span><span class="when">Winner</span></li>
-    <li><span class="what">Intercollegiate Poker Championship</span><span class="when">Champion</span></li>
-    <li><span class="what">Australian Mathematics Olympiad</span><span class="when">Honourable mention</span></li>
+  <h2 class="heading" id="h-record">Competitions</h2>
+  <ul class="grid cols-5">
+    <li class="block card"><span class="when">Gold medal · 4th place</span><h3>International Geography Olympiad</h3></li>
+    <li class="block card"><span class="when">World runner-up</span><h3>AWS DeepRacer</h3></li>
+    <li class="block card"><span class="when">Winner</span><h3>MIT Energy and Climate Hack</h3></li>
+    <li class="block card"><span class="when">Champion</span><h3>Intercollegiate Poker Championship</h3></li>
+    <li class="block card"><span class="when">Honourable mention</span><h3>Australian Mathematics Olympiad</h3></li>
   </ul>
-</section>
-
-<section id="contact" aria-labelledby="h-contact">
-  <h2 class="label" id="h-contact">Contact</h2>
-  <p class="contact">
-    <a href="mailto:thomas_lin@brown.edu">thomas_lin@brown.edu</a>
-    <a href="https://github.com/thomaslin312">GitHub</a>
-    <a href="https://www.linkedin.com/in/thomaslin312">LinkedIn</a>
-  </p>
 </section>
 
 </main>
