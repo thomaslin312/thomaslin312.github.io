@@ -174,10 +174,7 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .ledger .links a::after{content:" ↗";opacity:.5}
 
 canvas{display:block;width:100%}
-.on-touch{display:none}
-@media (pointer:coarse){.on-hover{display:none}.on-touch{display:inline}}
 
-dd.tbd,dd.tbd small{color:#B5B5B5}   /* placeholder copy, to be replaced */
 
 /* ---------- tablet ---------- */
 @media (max-width:960px){
