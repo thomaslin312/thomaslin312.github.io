@@ -1,36 +1,42 @@
 "use strict";
+initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("globePos")});
+
+/* Competitions strip: an endless loop. It drifts on its own, and can be dragged, swiped or
+   wheeled in either direction; the cards are duplicated so the join is never visible. */
 (function(){
-  const cue=$("cue");
-  const heroType=document.querySelector(".hero-type"),field=$("field");
-  initField(field,{
-    onTouch:()=>{if(cue)cue.classList.add("gone");},
-    clearance:()=>heroType.getBoundingClientRect().bottom-field.getBoundingClientRect().top,
+  const ul=$("results");if(!ul)return;
+  const n=ul.children.length;
+  for(let i=0;i<n;i++){const c=ul.children[i].cloneNode(true);c.setAttribute("aria-hidden","true");ul.appendChild(c);}
+  const span=()=>ul.children[n].offsetLeft-ul.children[0].offsetLeft;
+  const DRIFT=REDUCED?0:.03;                       // px per ms
+  let pos=0,vel=DRIFT,drag=false,hover=false,px=0,pt=0,last=0,wheelUntil=0;
+  const draw=()=>{const w=span();if(w>0)pos=((pos%w)+w)%w;ul.style.transform="translate3d("+(-pos).toFixed(2)+"px,0,0)";};
+  ul.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    drag=true;px=e.clientX;pt=e.timeStamp;vel=0;ul.setPointerCapture(e.pointerId);ul.classList.add("is-dragging");
   });
-
-  initFlood($("floodCanvas"),$("stage"),
-    {mult:$("multVal"),q:$("qVal"),area:$("areaVal"),bld:$("bldVal"),loss:$("lossVal")},
-    {data:"data/floodline/data.js",terrain:"data/floodline/terrain.webp"});
-
-  initTiles($("tileCanvas"),{
-    readout:$("tileReadout"),bbox:$("bboxBytes"),corr:$("corrBytes"),saved:$("savedPct"),
-    demo:$("tileDemo"),reset:$("tileReset"),
+  ul.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const dx=e.clientX-px,dt=Math.max(1,e.timeStamp-pt);px=e.clientX;pt=e.timeStamp;
+    pos-=dx;vel=.8*(-dx/dt)+.2*vel;draw();
   });
-
-  initChart($("tailCanvas"),
-    {model:$("modelVal"),crps:$("crpsVal"),rmse:$("rmseVal"),buttons:[$("modelStd"),$("modelTail")]});
-
-  /* Scroll reveals: elements that enter together rise in a short stagger. */
-  const items=document.querySelectorAll("[data-reveal]");
-  if(REDUCED||!("IntersectionObserver" in window)){
-    items.forEach(el=>el.classList.add("in"));
-    return;
-  }
-  const io=new IntersectionObserver(entries=>{
-    entries.filter(en=>en.isIntersecting).forEach((en,k)=>{
-      en.target.style.setProperty("--i",k);
-      en.target.classList.add("in");
-      io.unobserve(en.target);
-    });
-  },{rootMargin:"0px 0px -8% 0px",threshold:.08});
-  items.forEach(el=>io.observe(el));
+  const end=()=>{if(!drag)return;drag=false;ul.classList.remove("is-dragging");};
+  ul.addEventListener("pointerup",end);ul.addEventListener("pointercancel",end);
+  ul.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});
+  ul.addEventListener("pointerleave",()=>{hover=false;});
+  ul.addEventListener("wheel",e=>{
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;       // leave vertical scrolling to the page
+    e.preventDefault();pos+=e.deltaX;vel=0;wheelUntil=performance.now()+900;draw();
+  },{passive:false});
+  addEventListener("resize",draw);
+  requestAnimationFrame(function step(t){
+    const dt=Math.min(50,t-(last||t));last=t;
+    if(!drag&&t>wheelUntil){
+      const target=hover?0:DRIFT;
+      vel+=(target-vel)*Math.min(1,dt*.004);                // ease from a flick back to the drift
+      if(Math.abs(vel)>.0005){pos+=vel*dt;draw();}
+    }
+    requestAnimationFrame(step);
+  });
+  draw();
 })();
