@@ -137,8 +137,8 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 /* link icons on the globe panel: one white square each */
 .intro-foot{display:flex;flex-direction:column;gap:20px}
 .social{display:flex;gap:8px;margin:0;padding:0;list-style:none;pointer-events:auto}
-.social a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s,box-shadow .15s,transform .15s}
-.social a:hover{background:var(--fg);color:#fff;box-shadow:none;transform:translateY(-1px)}
+.social a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--bg);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+.social a:hover{color:var(--fg);transform:translateY(-1px)}
 .social svg{width:17px;height:17px}
 
 /* ---------- ledgers: experience, competitions, projects ---------- */
@@ -150,9 +150,11 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .ledger b{font-weight:500;color:var(--fg)}
 .ledger .when{color:var(--mute)}
 .ledger .desc{font-size:14px;line-height:1.5}
-.results{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#CFCFCF transparent;border-top:2px solid var(--bg)}
-.results>li{flex:0 0 224px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:112px;padding:18px var(--in);border-top:0;border-right:2px solid var(--bg);scroll-snap-align:start}
-.results>li:last-child{border-right:0}
+.results{display:flex;overflow-x:auto;scrollbar-width:none;border-top:2px solid var(--bg)}
+.results>li{flex:0 0 224px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:18px var(--in);border-top:0;border-right:2px solid var(--bg)}
+.results::-webkit-scrollbar{display:none}
+.results .where{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);min-height:16px}
+.results .when{margin-top:auto;padding-top:12px}
 .results b{font-size:15px;line-height:1.35}
 .jobs li{grid-template-columns:32px 150px minmax(0,1fr) auto}
 .logo{display:block;width:32px;height:32px;background:var(--bg);object-fit:cover;border-radius:7px}
