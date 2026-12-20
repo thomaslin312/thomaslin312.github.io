@@ -54,6 +54,7 @@ section+section{margin-top:var(--sec)}
 
 /* ---------- blocks ---------- */
 .grid{display:grid;gap:var(--gap)}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .block{background:var(--block);padding:var(--in);min-width:0}
 
@@ -159,6 +160,7 @@ dd small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06
 .card h3{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--fg)}
 .card .aside{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:4px}
 .card p{margin-top:8px;font-size:14px;line-height:1.5}
+.card .tbd{color:#B5B5B5}   /* placeholder copy, to be replaced */
 .work .card{min-height:0}
 .work .card .when{margin-bottom:0;padding-bottom:40px}
 
@@ -193,6 +195,7 @@ canvas{display:block;width:100%}
   .heading{font-size:24px;margin:0 8px 14px}
   .heading-row .heading{margin:0}
   .cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:minmax(0,1fr)}
   .cols-5 .card:first-child{grid-column:1/-1}
   .card{min-height:136px}
 }
