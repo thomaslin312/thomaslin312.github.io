@@ -1,7 +1,7 @@
 """Bake the hero globe's land data from Natural Earth (public domain), via the world-atlas package.
 
     npm pack world-atlas@2 && tar xzf world-atlas-*.tgz
-    python scripts/bake_world.py package/land-110m.json
+    python scripts/bake_world.py package/land-50m.json
 
 Writes data/world.js: coastline rings and an evenly spaced grid of land dots, both in tenths of a degree.
 """
@@ -49,7 +49,7 @@ for geom in topo["objects"]["land"]["geometries"]:
 land = unary_union(polys)
 shapely.prepare(land)
 
-STEP = 1.7
+STEP = 1.25
 dots = []
 for lat in np.arange(-88, 84, STEP):
     n = max(1, round(360 * np.cos(np.radians(lat)) / STEP))
@@ -61,14 +61,15 @@ for lat in np.arange(-88, 84, STEP):
 
 coast = []
 for r in rings:
-    q = np.round(r * 10).astype(int)
+    simple = np.array(shapely.LineString(unwrap(r)).simplify(0.07).coords)
+    q = np.round(simple * 10).astype(int)
     keep = np.ones(len(q), bool)
     keep[1:] = np.any(q[1:] != q[:-1], axis=1)
     q = q[keep]
-    if len(q) >= 8:
+    if len(q) >= 6:
         coast.append(q.ravel().tolist())
 
 out = Path(__file__).resolve().parent.parent / "data" / "world.js"
-out.write_text("/* Baked by scripts/bake_world.py from Natural Earth 1:110m land. Do not edit. */\n"
+out.write_text("/* Baked by scripts/bake_world.py from Natural Earth 1:50m land. Do not edit. */\n"
                "window.WORLD=" + json.dumps({"dots": dots, "coast": coast}, separators=(",", ":")) + ";\n")
 print(len(dots) // 2, "dots,", len(coast), "rings,", out.stat().st_size // 1000, "kB")

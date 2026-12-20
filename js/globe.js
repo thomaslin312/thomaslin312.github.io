@@ -5,10 +5,10 @@
 function initGlobe(cv,ui){
   const RAD=Math.PI/180,W=window.WORLD;
   let ctx=null,S=0,DPR=1,R=0,cx=0,cy=0;
-  let lon0=-84,lat0=30;                              // centre of the view, degrees
+  let lon0=-96,lat0=22;                              // centre of the view, degrees
   let tLon=null,tLat=null;                           // fly-to target
   let dragging=false,moved=0,px=0,py=0,vLon=0,idle=true,visible=true,raf=null,last=0;
-  let active=-1,hover=-1;
+  let active=-1,hover=-1,fx=0,fy=0,clock=0;       // fx,fy: where the visible part of the disc is centred, in radii
 
   // land dots as unit vectors
   const nD=W.dots.length/2,dx=new Float32Array(nD),dy=new Float32Array(nD),dz=new Float32Array(nD);
@@ -24,7 +24,7 @@ function initGlobe(cv,ui){
   for(let lon=-180;lon<180;lon+=20){const a=[];for(let lat=-80;lat<=80;lat+=4)a.push(...vec(lon,lat));grat.push(new Float32Array(a));}
   for(let lat=-60;lat<=60;lat+=20){const a=[];for(let lon=-180;lon<=180;lon+=4)a.push(...vec(lon,lat));grat.push(new Float32Array(a));}
 
-  const places=ui.rows.map(a=>({el:a,name:a.dataset.name,lon:+a.dataset.lon,lat:+a.dataset.lat,v:vec(+a.dataset.lon,+a.dataset.lat)}));
+  const places=ui.rows.map(a=>({el:a,name:a.dataset.name,side:a.dataset.side==='l'?-1:1,lon:+a.dataset.lon,lat:+a.dataset.lat,v:vec(+a.dataset.lon,+a.dataset.lat)}));
   const home=places[0];
   // great-circle arcs from the first place to each of the others
   const arcs=places.slice(1).map(p=>{
@@ -56,11 +56,13 @@ function initGlobe(cv,ui){
     if(!ctx)return;
     setRot();
     ctx.clearRect(0,0,S,S);
-    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.2,cx,cy,R);
+    g.addColorStop(0,"#fff");g.addColorStop(.75,"#fff");g.addColorStop(1,"#ECECEC");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
 
     ctx.strokeStyle="#E6E6E6";ctx.lineWidth=DPR;ctx.beginPath();grat.forEach(line);ctx.stroke();
 
-    const r=Math.max(.9,R/230)*DPR*.72;
+    const r=Math.max(.8,Math.min(1.5,R/DPR/300))*DPR;
     ctx.fillStyle="#ABABAB";ctx.beginPath();
     for(let i=0;i<nD;i++){
       proj(dx[i],dy[i],dz[i]);
@@ -73,22 +75,34 @@ function initGlobe(cv,ui){
 
     ctx.strokeStyle=INK.accent;ctx.lineWidth=DPR;ctx.setLineDash([3*DPR,3*DPR]);ctx.beginPath();arcs.forEach(line);ctx.stroke();ctx.setLineDash([]);
 
-    const sel=hover>=0?hover:active;
+    const sel=hover>=0?hover:active,big=R/DPR>300;
+    const mono=(big?11:10)*DPR+"px 'Geist Mono', ui-monospace, monospace";
+    ctx.font=mono;ctx.textBaseline="middle";
     places.forEach((p,i)=>{
       proj(p.v[0],p.v[1],p.v[2]);p.z=P[2];p.x=P[0];p.y=P[1];
       if(P[2]<=0)return;
+      if(i===sel&&!REDUCED){                         // a slow ring pulses out of the selected pin
+        const t=(clock*.7)%1;
+        ctx.strokeStyle="rgba(229,72,77,"+(.7*(1-t)).toFixed(3)+")";ctx.lineWidth=1.5*DPR;
+        ctx.beginPath();ctx.arc(p.x,p.y,(6+t*18)*DPR,0,7);ctx.stroke();
+      }
       ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(p.x,p.y,(i===sel?7.5:5.5)*DPR,0,7);ctx.fill();
       ctx.fillStyle=INK.accent;ctx.beginPath();ctx.arc(p.x,p.y,(i===sel?5.5:3.5)*DPR,0,7);ctx.fill();
     });
-    const p=places[sel];
-    if(p&&p.z>0){
-      const label=p.name.toUpperCase(),right=p.x>cx+R*.35;
-      ctx.font=(11*DPR)+"px 'Geist Mono', ui-monospace, monospace";ctx.textBaseline="middle";ctx.textAlign=right?"right":"left";
-      const tw=ctx.measureText(label).width,lx=p.x+(right?-14:14)*DPR;
-      ctx.fillStyle=INK.fg;ctx.fillRect(right?lx-tw-7*DPR:lx-7*DPR,p.y-10*DPR,tw+14*DPR,20*DPR);
-      ctx.fillStyle="#fff";ctx.fillText(label,lx,p.y+.5*DPR);
-      ctx.textAlign="left";ctx.textBaseline="alphabetic";
-    }
+    places.forEach((p,i)=>{                          // every pin in view is named; the selected one gets a tag
+      if(p.z<=.25||(!big&&i!==sel))return;
+      const label=p.name.toUpperCase(),on=i===sel;
+      ctx.textAlign=p.side<0?"right":"left";
+      const tw=ctx.measureText(label).width,lx=p.x+p.side*(on?16:11)*DPR;
+      if(on){
+        ctx.fillStyle=INK.fg;ctx.fillRect(p.side<0?lx-tw-7*DPR:lx-7*DPR,p.y-10*DPR,tw+14*DPR,20*DPR);
+        ctx.fillStyle="#fff";ctx.fillText(label,lx,p.y+.5*DPR);
+      }else{
+        ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=4*DPR;ctx.lineJoin="round";ctx.strokeText(label,lx,p.y+.5*DPR);
+        ctx.fillStyle=INK.fg;ctx.fillText(label,lx,p.y+.5*DPR);
+      }
+    });
+    ctx.textAlign="left";ctx.textBaseline="alphabetic";
 
     if(ui.pos){
       const lo=((lon0+540)%360)-180;
@@ -99,8 +113,8 @@ function initGlobe(cv,ui){
   /* ---------- motion ---------- */
   function tick(t){
     raf=null;
-    const dt=Math.min(.05,(t-last)/1000||0);last=t;
-    let again=false;
+    const dt=Math.min(.05,(t-last)/1000||0);last=t;clock+=dt;
+    let again=!REDUCED&&(active>=0||hover>=0);     // keep the pulse alive
     if(tLon!==null){
       const dl=((tLon-lon0+540)%360)-180,dp=tLat-lat0,k=1-Math.exp(-dt*5);
       lon0+=dl*k;lat0+=dp*k;
@@ -116,10 +130,16 @@ function initGlobe(cv,ui){
   }
   function wake(){if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(tick);}}
 
+  // turn so that a place lands in the middle of the part of the disc that is on screen
+  function aim(p){
+    tLat=Math.max(-60,Math.min(60,p.lat-Math.asin(Math.max(-.8,Math.min(.8,fy)))/RAD));
+    tLon=p.lon-Math.asin(Math.max(-.8,Math.min(.8,fx)))/RAD/Math.max(.35,Math.cos(tLat*RAD));
+  }
+
   function select(i,fly){
     active=i;
     places.forEach((p,k)=>p.el.classList.toggle("is-active",k===i));
-    if(fly&&i>=0){idle=false;vLon=0;tLon=places[i].lon;tLat=Math.max(-55,Math.min(55,places[i].lat-8));}
+    if(fly&&i>=0){idle=false;vLon=0;aim(places[i]);}
     wake();if(!visible)render();
   }
 
@@ -173,6 +193,12 @@ function initGlobe(cv,ui){
     const w=Math.round(cv.getBoundingClientRect().width);
     S=Math.round(w*DPR);cv.width=cv.height=S;ctx=cv.getContext("2d");
     cx=cy=S/2;R=S/2-2*DPR;
+    // the hero crops the disc on wide screens: find the centre of what is left showing
+    const c=cv.getBoundingClientRect(),b=cv.parentElement.getBoundingClientRect();
+    const l=Math.max(c.left,b.left),r=Math.min(c.right,b.right),t=Math.max(c.top,b.top),bt=Math.min(c.bottom,b.bottom);
+    fx=((l+r)/2-(c.left+c.width/2))/(c.width/2);fy=-((t+bt)/2-(c.top+c.height/2))/(c.height/2);
+    if(Math.abs(fx)<.05)fx=0;
+    if(Math.abs(fy)<.05)fy=.14;                      // uncropped: sit the place a little above centre, clear of its label
     render();
   }
   if("IntersectionObserver" in window){

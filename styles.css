@@ -121,6 +121,13 @@ section+section{margin-top:var(--sec)}
   padding:calc(var(--in)*1.4)}
 .intro-text{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 #globe{aspect-ratio:1;cursor:grab;touch-action:pan-y}
+/* wide screens: the globe outgrows its block and is cropped by it, like a planet on the horizon */
+@media (min-width:961px){
+  .intro{position:relative;overflow:hidden;display:block;height:660px}
+  .intro-text{position:relative;z-index:1;height:100%;max-width:440px;pointer-events:none}
+  .intro h1{font-size:clamp(40px,3.9vw,52px)}
+  #globe{position:absolute;width:960px;top:64px;left:calc(100% - 700px)}
+}
 #globe.on-pin{cursor:pointer}
 #globe.is-dragging{cursor:grabbing}
 .globe-hint span:first-child{color:var(--fg)}
@@ -240,7 +247,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:20px;border-radius:0;backg
   .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .project-head{grid-template-columns:minmax(0,1fr)}
-  .intro{grid-template-columns:minmax(0,1fr) minmax(0,38%)}
+  .intro{grid-template-columns:minmax(0,1fr) minmax(0,42%)}
   .prose{padding-top:0}
 }
 
