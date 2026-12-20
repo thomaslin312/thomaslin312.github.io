@@ -153,7 +153,7 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .results li{grid-template-columns:minmax(0,1fr) auto}
 .results .when{text-align:right}
 .jobs li{grid-template-columns:32px 150px minmax(0,1fr) auto}
-.logo{display:block;width:32px;height:32px;background:var(--bg);object-fit:cover}
+.logo{display:block;width:32px;height:32px;background:var(--bg);object-fit:cover;border-radius:7px}
 .projects li{grid-template-columns:220px minmax(0,1fr) auto;min-height:60px}
 .ledger .links{display:flex;gap:6px;min-width:150px;justify-content:flex-end;font-size:13px;font-weight:500}
 .ledger .links a{line-height:1;padding:9px 11px;background:var(--bg);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
