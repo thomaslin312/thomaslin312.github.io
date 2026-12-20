@@ -171,11 +171,7 @@ function initGlobe(cv,ui){
     dragging=false;cv.classList.remove("is-dragging");
     if(moved<6){
       const h=hit(e);
-      if(h>=0){
-        select(h,true);
-        const target=document.querySelector(places[h].el.getAttribute("href"));
-        if(target&&e.type==="pointerup")setTimeout(()=>target.scrollIntoView({behavior:REDUCED?"auto":"smooth"}),450);
-      }
+      if(h>=0)select(h,true);
     }
     wake();
   }
@@ -183,9 +179,16 @@ function initGlobe(cv,ui){
   cv.addEventListener("pointercancel",release);
   cv.addEventListener("pointerleave",()=>{if(hover>=0){hover=-1;cv.classList.remove("on-pin");render();}});
 
+  let lockUntil=0;
   places.forEach((p,i)=>{
-    p.el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")select(i,true);});
+    p.el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&performance.now()>lockUntil)select(i,true);});
     p.el.addEventListener("focus",()=>select(i,true));
+    // a click or tap turns the globe to the place, bringing the globe on screen first if it is not
+    p.el.addEventListener("click",e=>{
+      e.preventDefault();select(i,true);lockUntil=performance.now()+1500;   // the page may scroll under the pointer
+      const r=cv.parentElement.getBoundingClientRect();
+      if(r.top<0||r.top>innerHeight*.5)cv.parentElement.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});
+    });
   });
 
   function resize(){

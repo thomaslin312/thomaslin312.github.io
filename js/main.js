@@ -1,25 +1,42 @@
 "use strict";
 initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("globePos")});
 
-/* Competitions strip: drifts sideways in an endless loop; still scrolls by hand. */
+/* Competitions strip: an endless loop. It drifts on its own, and can be dragged, swiped or
+   wheeled in either direction; the cards are duplicated so the join is never visible. */
 (function(){
   const ul=$("results");if(!ul)return;
   const n=ul.children.length;
   for(let i=0;i<n;i++){const c=ul.children[i].cloneNode(true);c.setAttribute("aria-hidden","true");ul.appendChild(c);}
   const span=()=>ul.children[n].offsetLeft-ul.children[0].offsetLeft;
-  let pos=0,paused=false,last=0,timer=null;
-  const wrap=()=>{const w=span();if(w<=0)return;if(ul.scrollLeft>=w)ul.scrollLeft-=w;else if(ul.scrollLeft<=0)ul.scrollLeft+=w;};
-  const hold=()=>{paused=true;clearTimeout(timer);};
-  const release=()=>{clearTimeout(timer);timer=setTimeout(()=>{pos=ul.scrollLeft;paused=false;},1200);};
-  ul.addEventListener("scroll",()=>{if(paused)wrap();},{passive:true});
-  ul.addEventListener("pointerenter",hold);ul.addEventListener("pointerleave",release);
-  ul.addEventListener("touchstart",hold,{passive:true});ul.addEventListener("touchend",release,{passive:true});
-  ul.addEventListener("wheel",()=>{hold();release();},{passive:true});
-  ul.scrollLeft=pos=1;
-  if(REDUCED)return;
+  const DRIFT=REDUCED?0:.03;                       // px per ms
+  let pos=0,vel=DRIFT,drag=false,hover=false,px=0,pt=0,last=0,wheelUntil=0;
+  const draw=()=>{const w=span();if(w>0)pos=((pos%w)+w)%w;ul.style.transform="translate3d("+(-pos).toFixed(2)+"px,0,0)";};
+  ul.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    drag=true;px=e.clientX;pt=e.timeStamp;vel=0;ul.setPointerCapture(e.pointerId);ul.classList.add("is-dragging");
+  });
+  ul.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const dx=e.clientX-px,dt=Math.max(1,e.timeStamp-pt);px=e.clientX;pt=e.timeStamp;
+    pos-=dx;vel=.8*(-dx/dt)+.2*vel;draw();
+  });
+  const end=()=>{if(!drag)return;drag=false;ul.classList.remove("is-dragging");};
+  ul.addEventListener("pointerup",end);ul.addEventListener("pointercancel",end);
+  ul.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});
+  ul.addEventListener("pointerleave",()=>{hover=false;});
+  ul.addEventListener("wheel",e=>{
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;       // leave vertical scrolling to the page
+    e.preventDefault();pos+=e.deltaX;vel=0;wheelUntil=performance.now()+900;draw();
+  },{passive:false});
+  addEventListener("resize",draw);
   requestAnimationFrame(function step(t){
     const dt=Math.min(50,t-(last||t));last=t;
-    if(!paused){const w=span();pos+=dt*.03;if(w>0&&pos>=w)pos-=w;ul.scrollLeft=pos;}
+    if(!drag&&t>wheelUntil){
+      const target=hover?0:DRIFT;
+      vel+=(target-vel)*Math.min(1,dt*.004);                // ease from a flick back to the drift
+      if(Math.abs(vel)>.0005){pos+=vel*dt;draw();}
+    }
     requestAnimationFrame(step);
   });
+  draw();
 })();
