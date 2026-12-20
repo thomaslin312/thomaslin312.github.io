@@ -150,12 +150,16 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .ledger b{font-weight:500;color:var(--fg)}
 .ledger .when{color:var(--mute)}
 .ledger .desc{font-size:14px;line-height:1.5}
-.results li{grid-template-columns:minmax(0,1fr) auto}
-.results .when{text-align:right}
+.results{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#CFCFCF transparent;border-top:2px solid var(--bg)}
+.results li{flex:0 0 232px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px;min-height:132px;padding:18px var(--in) 22px;border-top:0;border-right:2px solid var(--bg);scroll-snap-align:start}
+.results li:last-child{border-right:0}
+.results b{line-height:1.3}
 .jobs li{grid-template-columns:32px 150px minmax(0,1fr) auto}
 .logo{display:block;width:32px;height:32px;background:var(--bg);object-fit:cover;border-radius:7px}
-.projects li{grid-template-columns:220px minmax(0,1fr) auto;min-height:60px}
-.ledger .links{display:flex;gap:6px;min-width:150px;justify-content:flex-end;font-size:13px;font-weight:500}
+.projects li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.projects b,.projects .desc{grid-column:1}
+.projects .links{grid-column:2;grid-row:1/span 2}
+.ledger .links{display:flex;gap:6px;justify-content:flex-end;font-size:13px;font-weight:500}
 .ledger .links a{line-height:1;padding:9px 11px;background:var(--bg);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .ledger .links a:hover{background:var(--fg);color:#fff}
 .ledger .links a::after{content:" ↗";opacity:.5}
@@ -178,8 +182,9 @@ dd.tbd,dd.tbd small{color:#B5B5B5}   /* placeholder copy, to be replaced */
   .top nav{gap:14px;font-size:13px}
   .jobs li{grid-template-columns:32px minmax(0,1fr) auto}
   .jobs .desc{grid-column:2/-1;grid-row:2}
-  .projects li{grid-template-columns:minmax(0,1fr);min-height:0}
-  .projects .links{justify-content:flex-start;margin-top:6px}
+  .projects li{grid-template-columns:minmax(0,1fr)}
+  .projects .links{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:6px}
+  .results li{flex-basis:200px}
   .projects .links:empty{display:none}
   .hero{grid-template-columns:minmax(0,1fr)}
   .intro{grid-template-columns:minmax(0,1fr);padding:var(--in)}
