@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,29 +22,35 @@
   </nav>
 </header>
 
+<div class="sheet">
+<div class="colrefs" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
 <main>
 
-<section class="grid hero">
+<section class="grid hero" data-ref="1">
   <div class="block intro">
+    <p class="label">Sheet 1 of 1 · Portfolio</p>
+    <svg class="north" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4 31 40 20 33 9 40Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 4 20 33 9 40Z" fill="currentColor"/><text x="20" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">N</text></svg>
     <h1>Thomas Lin <span>builds machine learning infrastructure and geospatial software.</span></h1>
   </div>
-  <div class="block study">
-    <h2 class="label">Studying</h2>
-    <p>Applied mathematics–computer science and geophysics</p>
-    <p class="big">Brown ’28</p>
-  </div>
-  <div class="block reach" id="contact">
-    <h2 class="label">Contact</h2>
-    <p class="contact">
+  <dl class="block titleblock" id="contact">
+    <div><dt>Name</dt><dd class="big">Thomas Lin</dd></div>
+    <div><dt>Studying</dt><dd>Applied mathematics–computer science and geophysics</dd></div>
+    <div><dt>At</dt><dd>Brown University ’28<small>41.83°N 71.40°W</small></dd></div>
+    <div><dt>Edition</dt><dd>2026</dd></div>
+    <div><dt>Contact</dt><dd class="contact">
       <a href="mailto:thomas_lin@brown.edu">thomas_lin@brown.edu</a>
       <a href="https://github.com/thomaslin312">GitHub</a>
       <a href="https://www.linkedin.com/in/thomaslin312">LinkedIn</a>
-    </p>
-  </div>
+    </dd></div>
+  </dl>
 </section>
 
-<section id="work" aria-labelledby="h-work">
-  <h2 class="heading" id="h-work">Experience</h2>
+<section id="work" aria-labelledby="h-work" data-ref="2">
+  <div class="heading-row">
+    <h2 class="heading" id="h-work">Experience</h2>
+    <div class="scalebar" aria-hidden="true"><i></i><i></i><i></i><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+  </div>
   <ul class="grid cols-4">
     <li class="block card"><span class="when">2026</span><h3>RWE</h3><p>Machine learning infrastructure, deep learning, NLP and wind energy modeling</p></li>
     <li class="block card"><span class="when">2025</span><h3>Kumi Analytics</h3><p>Geospatial machine learning, foundation models and geospatial software</p></li>
@@ -53,9 +60,17 @@
 </section>
 
 <section id="projects" aria-labelledby="h-projects">
-  <h2 class="heading" id="h-projects">Projects</h2>
+  <div class="heading-row">
+    <h2 class="heading" id="h-projects">Projects</h2>
+    <ul class="legend" aria-label="Legend for the demos">
+      <li><i class="k-route"></i>Route</li>
+      <li><i class="k-kept"></i>Fetched</li>
+      <li><i class="k-water"></i>Water depth</li>
+      <li><i class="k-lost"></i>Wasted, flooded or traded away</li>
+    </ul>
+  </div>
   <div class="grid">
-  <article class="block project" aria-labelledby="p1">
+  <article class="block project" aria-labelledby="p1" data-ref="3">
     <div class="project-head">
       <div>
         <p class="label">01 · Cloud raster IO</p>
@@ -94,7 +109,7 @@
       </figcaption>
     </figure>
   </article>
-  <article class="block project" aria-labelledby="p2">
+  <article class="block project" aria-labelledby="p2" data-ref="4">
     <div class="project-head">
       <div>
         <p class="label">02 · Flood risk</p>
@@ -131,7 +146,7 @@
       </figcaption>
     </figure>
   </article>
-  <article class="block project" aria-labelledby="p3">
+  <article class="block project" aria-labelledby="p3" data-ref="5">
     <div class="project-head">
       <div>
         <p class="label">03 · Physics-informed ML</p>
@@ -170,7 +185,7 @@
   </div>
 </section>
 
-<section id="record" aria-labelledby="h-record">
+<section id="record" aria-labelledby="h-record" data-ref="6">
   <h2 class="heading" id="h-record">Competitions</h2>
   <ul class="grid cols-5">
     <li class="block card"><span class="when">Gold medal · 4th place</span><h3>International Geography Olympiad</h3></li>
@@ -185,8 +200,10 @@
 
 <footer class="foot">
   <span>Thomas Lin · Brown ’28</span>
+  <span class="mono">Drawn live in the browser</span>
   <a href="#top">Back to top ↑</a>
 </footer>
+</div>
 </div>
 
 <script src="js/lib.js" defer></script>
