@@ -145,14 +145,16 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .ledger{padding:0}
 .ledger>.label{padding:20px var(--in) 16px}
 .ledger ul{margin:0;padding:0;list-style:none}
-.ledger li{display:grid;grid-template-columns:84px 150px minmax(0,1fr);align-items:baseline;gap:4px 16px;
+.ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;
   padding:14px var(--in);border-top:2px solid var(--bg)}
 .ledger b{font-weight:500;color:var(--fg)}
 .ledger .when{color:var(--mute)}
 .ledger .desc{font-size:14px;line-height:1.5}
 .results li{grid-template-columns:minmax(0,1fr) auto}
 .results .when{text-align:right}
-.projects li{grid-template-columns:180px 220px minmax(0,1fr) auto}
+.jobs li{grid-template-columns:32px 150px minmax(0,1fr) auto}
+.logo{display:block;width:32px;height:32px;background:var(--bg);object-fit:cover}
+.projects li{grid-template-columns:220px minmax(0,1fr) auto;min-height:60px}
 .ledger .links{display:flex;gap:6px;min-width:150px;justify-content:flex-end;font-size:13px;font-weight:500}
 .ledger .links a{line-height:1;padding:9px 11px;background:var(--bg);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .ledger .links a:hover{background:var(--fg);color:#fff}
@@ -167,8 +169,6 @@ dd.tbd,dd.tbd small{color:#B5B5B5}   /* placeholder copy, to be replaced */
 /* ---------- tablet ---------- */
 @media (max-width:960px){
   .cols-2{grid-template-columns:minmax(0,1fr)}
-  .projects li{grid-template-columns:150px minmax(0,1fr) auto}
-  .projects .desc{grid-column:2/-1;grid-row:2}
   .intro{grid-template-columns:minmax(0,1fr) minmax(0,42%)}
 }
 
@@ -176,11 +176,10 @@ dd.tbd,dd.tbd small{color:#B5B5B5}   /* placeholder copy, to be replaced */
 @media (max-width:700px){
   .top{padding:14px 8px}
   .top nav{gap:14px;font-size:13px}
-  .ledger li,.projects li{grid-template-columns:minmax(0,1fr) auto;padding:14px var(--in)}
-  .ledger li>b{grid-column:1;grid-row:1}
-  .ledger li>.when{grid-column:2;grid-row:1;text-align:right}
-  .ledger .desc{grid-column:1/-1;grid-row:2}
-  .projects .links{grid-column:1/-1;grid-row:3;justify-content:flex-start;margin-top:6px}
+  .jobs li{grid-template-columns:32px minmax(0,1fr) auto}
+  .jobs .desc{grid-column:2/-1;grid-row:2}
+  .projects li{grid-template-columns:minmax(0,1fr);min-height:0}
+  .projects .links{justify-content:flex-start;margin-top:6px}
   .projects .links:empty{display:none}
   .hero{grid-template-columns:minmax(0,1fr)}
   .intro{grid-template-columns:minmax(0,1fr);padding:var(--in)}
