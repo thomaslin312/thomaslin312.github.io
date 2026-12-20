@@ -117,7 +117,7 @@ section+section{margin-top:var(--sec)}
   .intro{position:relative;overflow:hidden;display:block;height:660px}
   .intro-text{position:relative;z-index:1;height:100%;max-width:440px;pointer-events:none}
   .hero .intro h1{font-size:clamp(34px,3.3vw,46px);text-wrap:wrap}
-  .hero .intro-text{max-width:350px}
+  .hero .intro-text{max-width:380px}
   #globe{position:absolute;width:960px;top:64px;left:calc(100% - 700px)}
 }
 #globe.on-pin{cursor:pointer}
@@ -136,7 +136,7 @@ section+section{margin-top:var(--sec)}
 .places .what{color:var(--text);font-size:14px}
 
 .intro h1{
-  font-size:clamp(32px,4.7vw,58px);font-weight:400;line-height:1.08;letter-spacing:-.035em;
+  font-size:clamp(32px,4.7vw,58px);font-weight:600;line-height:1.05;letter-spacing:-.04em;
   color:var(--fg);max-width:15em;
 }
 .intro h1{text-wrap:balance}
