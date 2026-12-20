@@ -152,9 +152,9 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 .ledger .when{color:var(--mute)}
 .ledger .desc{font-size:14px;line-height:1.5}
 #record{overflow:hidden}
-.results{display:flex;border-top:2px solid var(--bg);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.results{display:flex;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
 .results.is-dragging{cursor:grabbing}
-.results>li{flex:0 0 224px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:18px var(--in);border-top:0;border-right:2px solid var(--bg)}
+.results>li{flex:0 0 224px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:18px var(--in);border-top:2px solid var(--bg);border-right:2px solid var(--bg)}
 .results .where{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);min-height:16px}
 .results .when{margin-top:auto;padding-top:12px}
 .results b{font-size:15px;line-height:1.35}
