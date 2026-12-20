@@ -143,15 +143,18 @@ section+section{margin-top:var(--sec)}
 .intro h1 span{color:#9A9A9A}
 /* the sheet's title block: a ruled table */
 .titleblock{margin:0;padding:0;display:flex;flex-direction:column}
-.titleblock>div{padding:16px var(--in);border-bottom:2px solid var(--bg)}
-.titleblock>div:last-child{border-bottom:0;flex:1;display:flex;flex-direction:column}
+.titleblock>div{padding:20px var(--in);border-bottom:2px solid var(--bg)}
+.titleblock>div:last-child{border-bottom:0;flex:1}
 dt{color:var(--mute);margin-bottom:6px}
 dd{margin:0;color:var(--fg);max-width:28ch}
 dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:4px}
-.contact{display:flex;flex-wrap:wrap;align-content:flex-end;gap:6px;font-size:14px;font-weight:500;max-width:none;flex:1;padding-top:8px}
-.contact a{line-height:1;padding:12px 14px;background:var(--bg);text-decoration:none;transition:background .15s,color .15s}
-.contact a:hover{background:var(--fg);color:#fff}
-.contact a:first-child{flex-basis:100%}
+
+/* link icons on the globe panel: one white square each */
+.intro-foot{display:flex;flex-direction:column;gap:20px}
+.social{display:flex;gap:6px;margin:0;padding:0;list-style:none;pointer-events:auto}
+.social a{display:grid;place-items:center;width:44px;height:44px;background:var(--bg);color:var(--fg);transition:background .15s,color .15s}
+.social a:hover{background:var(--fg);color:#fff}
+.social svg{width:20px;height:20px}
 
 /* ---------- cards: work, competitions ---------- */
 .card{display:flex;flex-direction:column;min-height:176px}
@@ -166,7 +169,7 @@ canvas{display:block;width:100%}
 .on-touch{display:none}
 @media (pointer:coarse){.on-hover{display:none}.on-touch{display:inline}}
 
-dd.tbd{color:#B5B5B5}   /* placeholder copy, to be replaced */
+dd.tbd,dd.tbd small{color:#B5B5B5}   /* placeholder copy, to be replaced */
 
 /* ---------- tablet ---------- */
 @media (max-width:960px){
