@@ -54,7 +54,6 @@ section+section{margin-top:var(--sec)}
 
 /* ---------- blocks ---------- */
 .grid{display:grid;gap:var(--gap)}
-.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .block{background:var(--block);padding:var(--in);min-width:0}
 
@@ -116,7 +115,8 @@ section+section{margin-top:var(--sec)}
 @media (min-width:961px){
   .intro{position:relative;overflow:hidden;display:block;height:660px}
   .intro-text{position:relative;z-index:1;height:100%;max-width:440px;pointer-events:none}
-  .intro h1{font-size:clamp(40px,3.9vw,52px)}
+  .hero .intro h1{font-size:clamp(34px,3.3vw,46px);text-wrap:wrap}
+  .hero .intro-text{max-width:410px}
   #globe{position:absolute;width:960px;top:64px;left:calc(100% - 700px)}
 }
 #globe.on-pin{cursor:pointer}
@@ -159,8 +159,8 @@ dd small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06
 .card h3{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--fg)}
 .card .aside{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:4px}
 .card p{margin-top:8px;font-size:14px;line-height:1.5}
-.cols-4 .card{min-height:0}
-.cols-4 .card .when{margin-bottom:0;padding-bottom:40px}
+.work .card{min-height:0}
+.work .card .when{margin-bottom:0;padding-bottom:40px}
 
 canvas{display:block;width:100%}
 .on-touch{display:none}
@@ -175,7 +175,6 @@ canvas{display:block;width:100%}
 
 /* ---------- tablet ---------- */
 @media (max-width:960px){
-  .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .intro{grid-template-columns:minmax(0,1fr) minmax(0,42%)}
 }
@@ -199,7 +198,8 @@ canvas{display:block;width:100%}
 }
 @media (max-width:420px){
   .top nav a:first-child{display:none}
-  .cols-4{grid-template-columns:minmax(0,1fr)}
-  .cols-4 .card{min-height:0}
-  .cols-4 .card .when{padding-bottom:16px}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .work .card:first-child{grid-column:auto}
+  .work .card{min-height:0}
+  .work .card .when{padding-bottom:16px}
 }
