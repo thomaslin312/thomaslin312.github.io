@@ -1,5 +1,7 @@
 "use strict";
 (function(){
+  initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("globePos")});
+
   initTiles($("tileCanvas"),{
     readout:$("tileReadout"),bbox:$("bboxBytes"),corr:$("corrBytes"),saved:$("savedPct"),
     demo:$("tileDemo"),reset:$("tileReset"),

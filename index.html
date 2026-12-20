@@ -29,9 +29,23 @@
 
 <section class="grid hero" data-ref="1">
   <div class="block intro">
-    <p class="label">Sheet 1 of 1 · Portfolio</p>
-    <svg class="north" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 4 31 40 20 33 9 40Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 4 20 33 9 40Z" fill="currentColor"/><text x="20" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">N</text></svg>
-    <h1>Thomas Lin <span>builds machine learning infrastructure and geospatial software.</span></h1>
+    <div class="intro-text">
+      <p class="label">Sheet 1 of 1 · Portfolio</p>
+      <h1>Thomas Lin <span>builds machine learning infrastructure and geospatial software.</span></h1>
+      <p class="label globe-hint"><span id="globePos">30.0°N 84.0°W</span> · <span class="on-hover">Drag the globe, click a pin</span><span class="on-touch">Swipe the globe, tap a pin</span></p>
+    </div>
+    <canvas id="globe" aria-label="A globe with pins at the places listed below; drag to rotate"></canvas>
+  </div>
+  <div class="block places">
+    <h2 class="label">Places on this sheet</h2>
+    <ol id="places">
+      <li><a href="#work" data-name="Providence, RI" data-lon="-71.4" data-lat="41.83"><span class="num">01</span><b>Providence, RI</b><span class="what">Brown ’28 · Wilhelmus Lab</span><span class="coord">41.8°N 71.4°W</span></a></li>
+      <li><a href="#p2" data-name="Houston, TX" data-lon="-95.4" data-lat="29.78"><span class="num">02</span><b>Houston, TX</b><span class="what">floodline · Whiteoak Bayou</span><span class="coord">29.8°N 95.4°W</span></a></li>
+      <li><a href="#p3" data-name="Central Oklahoma" data-lon="-97.5" data-lat="35.5"><span class="num">03</span><b>Central Oklahoma</b><span class="what">Tail-weighted downscaling</span><span class="coord">35.5°N 97.5°W</span></a></li>
+      <li><a href="#record" data-name="Cambridge, MA" data-lon="-71.09" data-lat="42.36"><span class="num">04</span><b>Cambridge, MA</b><span class="what">MIT Energy and Climate Hack</span><span class="coord">42.4°N 71.1°W</span></a></li>
+      <li><a href="#work" data-name="Arctic Ocean" data-lon="-150" data-lat="76"><span class="num">05</span><b>Arctic Ocean</b><span class="what">Ice floe tracking</span><span class="coord">76.0°N 150.0°W</span></a></li>
+      <li><a href="#record" data-name="Australia" data-lon="134" data-lat="-25"><span class="num">06</span><b>Australia</b><span class="what">Australian Mathematics Olympiad</span><span class="coord">25.0°S 134.0°E</span></a></li>
+    </ol>
   </div>
   <dl class="block titleblock" id="contact">
     <div><dt>Name</dt><dd class="big">Thomas Lin</dd></div>
@@ -206,7 +220,9 @@
 </div>
 </div>
 
+<script src="data/world.js" defer></script>
 <script src="js/lib.js" defer></script>
+<script src="js/globe.js" defer></script>
 <script src="js/flood.js" defer></script>
 <script src="js/tiles.js" defer></script>
 <script src="js/chart.js" defer></script>
