@@ -136,10 +136,10 @@ dd small{display:inline-block;margin-left:10px;font-family:var(--mono);font-size
 
 /* link icons on the globe panel: one white square each */
 .intro-foot{display:flex;flex-direction:column;gap:20px}
-.social{display:flex;gap:6px;margin:0;padding:0;list-style:none;pointer-events:auto}
-.social a{display:grid;place-items:center;width:44px;height:44px;background:var(--bg);color:var(--fg);transition:background .15s,color .15s}
-.social a:hover{background:var(--fg);color:#fff}
-.social svg{width:20px;height:20px}
+.social{display:flex;gap:8px;margin:0;padding:0;list-style:none;pointer-events:auto}
+.social a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+.social a:hover{background:var(--fg);color:#fff;box-shadow:none;transform:translateY(-1px)}
+.social svg{width:17px;height:17px}
 
 /* ---------- ledgers: experience, competitions, projects ---------- */
 .ledger{padding:0}
