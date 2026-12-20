@@ -112,13 +112,13 @@ section+section{margin-top:var(--gap)}
 /* the gazetteer: one row per pin */
 .places{display:flex;flex-direction:column;gap:14px;padding-bottom:calc(var(--in) - 8px)}
 .places ol{margin:0 -12px;padding:0;list-style:none}
-.places a{display:grid;grid-template-columns:28px minmax(0,auto) minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:10px 12px;
+.places a{display:grid;grid-template-columns:28px minmax(0,auto) minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;padding:9px 12px;
   text-decoration:none;transition:background .15s}
 .places a:hover,.places a.is-active{background:var(--bg)}
 .places .num,.places .coord{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
 .places a.is-active .num{color:var(--accent)}
-.places b{font-weight:500;color:var(--fg)}
-.places .what{color:var(--text);font-size:14px}
+.places b{font-weight:400;color:var(--fg)}
+.places .what{color:var(--mute);font-size:14px}
 
 .intro h1{
   font-size:clamp(32px,4.7vw,58px);font-weight:600;line-height:1.05;letter-spacing:-.04em;
