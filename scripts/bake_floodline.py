@@ -236,15 +236,15 @@ def stage2(s):
     filled = s["filled"][sl]
     valid = np.isfinite(hand) & (reach >= 0)
 
-    # terrain: hillshade over a muted elevation tint, black outside the basin
+    # terrain: a pale grey hillshade for a white page, white outside the basin
     hs = hillshade(filled)
     lo, hi = np.nanpercentile(filled, 2), np.nanpercentile(filled, 98)
     t = np.clip((np.nan_to_num(filled, nan=lo) - lo) / (hi - lo), 0, 1)
-    stops = np.array([[0, 34, 40, 42], [.5, 58, 64, 60], [1, 96, 98, 86]], float)
-    tint = np.stack([np.interp(t, stops[:, 0], stops[:, k]) for k in (1, 2, 3)], -1)
-    shade = (0.30 + 1.05 * hs)[..., None]
-    rgb = np.clip(tint * shade, 0, 255)
-    rgb[~np.isfinite(filled)] = 0
+    lum = np.interp(t, [0, .5, 1], [39, 61, 93]) * (0.30 + 1.05 * hs)
+    a, b = np.percentile(lum[np.isfinite(filled)], 1), np.percentile(lum[np.isfinite(filled)], 99)
+    g = 206 + 48 * np.clip((lum - a) / (b - a), 0, 1)
+    rgb = np.clip(np.stack([g - 1, g, g + 1], -1), 0, 255)
+    rgb[~np.isfinite(filled)] = 255
     OUT.mkdir(parents=True, exist_ok=True)
     img = Image.fromarray(rgb.astype(np.uint8)).resize((WIN_W * 2, WIN_H * 2), Image.LANCZOS)
     img.save(OUT / "terrain.webp", quality=84, method=6)

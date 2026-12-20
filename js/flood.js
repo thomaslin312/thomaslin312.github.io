@@ -2,7 +2,7 @@
    Real model output, baked by scripts/bake_floodline.py: Whiteoak Bayou, Houston, on 3DEP 10 m
    lidar. Discharge at USGS 08074500 is set as a multiple of the Hurricane Harvey peak; each reach
    turns it into a stage through its own rating curve, and a cell floods where that stage exceeds
-   its height above nearest drainage. Structures turn amber when water is above their floor. */
+   its height above nearest drainage. Structures turn red when water is above their floor. */
 function initFlood(cv,sl,out,opts){
   const MAX=3;                                     // slider spans 0–3× the Harvey peak
   let D=null,terrain=null,ctx=null,W=0,H=0,DPR=1;
@@ -72,10 +72,10 @@ function initFlood(cv,sl,out,opts){
   }
 
   /* ---------- layers ---------- */
-  // depth ramp, in centimetres: deep water reads brighter against the dark terrain
+  // depth ramp, in centimetres: deep water reads darker against the pale terrain
   const LUT=new Uint8ClampedArray(801*4);
   (function(){
-    const st=[[0,26,62,104,150],[.5,38,92,150,178],[1.5,62,132,196,205],[3.5,118,184,232,222],[8,190,226,250,235]];
+    const st=[[0,176,212,245,170],[.5,140,190,240,200],[1.5,92,152,230,220],[3.5,48,108,210,235],[8,24,64,160,245]];
     for(let c=0;c<=800;c++){
       const d=c/100;let k=0;while(k<st.length-2&&d>st[k+1][0])k++;
       const a=st[k],b=st[k+1],t=Math.max(0,Math.min(1,(d-a[0])/(b[0]-a[0])));
@@ -99,7 +99,7 @@ function initFlood(cv,sl,out,opts){
         const c=Math.min(800,(depth*100)|0)*4,j=i*4;
         d[j]=LUT[c];d[j+1]=LUT[c+1];d[j+2]=LUT[c+2];d[j+3]=LUT[c+3];wet++;
       }else if(streams[i]){
-        const j=i*4;d[j]=120;d[j+1]=150;d[j+2]=170;d[j+3]=70;
+        const j=i*4;d[j]=110;d[j+1]=160;d[j+2]=220;d[j+3]=150;
       }
     }
     wctx.putImageData(wimg,0,0);
@@ -111,8 +111,8 @@ function initFlood(cv,sl,out,opts){
     let n=0;
     for(let q=0;q<bIdx.length;q++){
       const j=bIdx[q]*4;
-      if(m>=bThr[q]){d[j]=240;d[j+1]=178;d[j+2]=72;d[j+3]=255;n++;}
-      else{d[j]=196;d[j+1]=200;d[j+2]=192;d[j+3]=38;}
+      if(m>=bThr[q]){d[j]=229;d[j+1]=72;d[j+2]=77;d[j+3]=255;n++;}
+      else{d[j]=60;d[j+1]=60;d[j+2]=60;d[j+3]=46;}
     }
     bctx.putImageData(bimg,0,0);
     return n;
@@ -129,10 +129,10 @@ function initFlood(cv,sl,out,opts){
 
   function render(){
     if(!ctx)return;
-    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#F4F4F4";ctx.fillRect(0,0,W,H);
     if(!loaded){
-      ctx.fillStyle="rgba(242,242,240,.5)";ctx.font=(10*DPR)+"px "+FONT.mono;
-      ctx.fillText("LOADING LIDAR",Math.round(W*.05)+16*DPR,Math.round(H*.08)+24*DPR);
+      ctx.fillStyle=INK.dim;ctx.font=(13*DPR)+"px "+FONT;ctx.textAlign="center";
+      ctx.fillText("Loading lidar…",W/2,H/2);ctx.textAlign="left";
       return;
     }
     const m=mOf();
@@ -148,24 +148,27 @@ function initFlood(cv,sl,out,opts){
     if(g){
       const gx=(g.x-sx)*scale,gy=(g.y-sy)*scale;
       if(gx>0&&gx<W&&gy>0&&gy<H){
-        ctx.strokeStyle="#F2F2F0";ctx.lineWidth=1.5*DPR;
+        ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(gx,gy,5*DPR,0,7);ctx.fill();
+        ctx.strokeStyle=INK.fg;ctx.lineWidth=1.5*DPR;
         ctx.beginPath();ctx.arc(gx,gy,4.5*DPR,0,7);ctx.stroke();
-        ctx.fillStyle="#F2F2F0";ctx.beginPath();ctx.arc(gx,gy,1.6*DPR,0,7);ctx.fill();
-        ctx.font=(10*DPR)+"px "+FONT.mono;ctx.textAlign=gx>W*.7?"right":"left";
-        ctx.fillStyle="rgba(0,0,0,.6)";
+        ctx.fillStyle=INK.fg;ctx.beginPath();ctx.arc(gx,gy,1.6*DPR,0,7);ctx.fill();
+        ctx.font="500 "+(11*DPR)+"px "+FONT;ctx.textAlign=gx>W*.7?"right":"left";
         const label="USGS "+D.meta.gaugeSite,lx=gx+(gx>W*.7?-10:10)*DPR,ly=gy-8*DPR;
-        ctx.fillText(label,lx+DPR,ly+DPR);
-        ctx.fillStyle="#F2F2F0";ctx.fillText(label,lx,ly);
+        ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=3*DPR;ctx.lineJoin="round";
+        ctx.strokeText(label,lx,ly);
+        ctx.fillStyle=INK.fg;ctx.fillText(label,lx,ly);
         ctx.textAlign="left";
       }
     }
 
     // scale bar
-    const kmPx=100*scale,bar=kmPx*(kmPx<60*DPR?2:1),x0=Math.round(W*.06)+8*DPR,y0=Math.round(H*.9)-4*DPR;
-    ctx.fillStyle="rgba(242,242,240,.8)";ctx.fillRect(x0,y0,bar,1.5*DPR);
+    const kmPx=100*scale,bar=kmPx*(kmPx<60*DPR?2:1),x0=14*DPR,y0=H-14*DPR;
+    ctx.fillStyle=INK.fg;ctx.fillRect(x0,y0,bar,1.5*DPR);
     ctx.fillRect(x0,y0-4*DPR,1.5*DPR,5.5*DPR);ctx.fillRect(x0+bar-1.5*DPR,y0-4*DPR,1.5*DPR,5.5*DPR);
-    ctx.font=(10*DPR)+"px "+FONT.mono;
-    ctx.fillText((kmPx<60*DPR?"2":"1")+" KM",x0+bar+8*DPR,y0+3*DPR);
+    ctx.font="500 "+(11*DPR)+"px "+FONT;
+    ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=3*DPR;ctx.lineJoin="round";
+    ctx.strokeText((kmPx<60*DPR?"2":"1")+" km",x0+bar+8*DPR,y0+3*DPR);
+    ctx.fillText((kmPx<60*DPR?"2":"1")+" km",x0+bar+8*DPR,y0+3*DPR);
 
     const L=D.meta.ladder;
     out.mult.textContent=m.toFixed(2)+"×";

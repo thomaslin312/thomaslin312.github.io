@@ -1,190 +1,158 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thomas Lin</title>
 <meta name="description" content="Thomas Lin — software, machine learning infrastructure and applied geospatial ML.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
-<script>document.documentElement.className="js"</script>
-<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23000%27/%3E%3Cg fill=%27none%27 stroke=%27%23F2F2F0%27 stroke-width=%271.6%27%3E%3Cpath d=%27M3 11c6 0 7-4 13-4s7 4 13 4%27 opacity=%27.45%27/%3E%3Cpath d=%27M3 17c6 0 7-6 13-6s7 6 13 6%27 opacity=%27.7%27/%3E%3Cpath d=%27M3 24c6 0 7-7 13-7s7 7 13 7%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23111%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="page" id="top">
 
-<header class="hero" id="top">
-  <canvas id="field" aria-label="A field of contour lines that lifts toward the cursor"></canvas>
-  <nav class="nav wrap" aria-label="Sections">
-    <span class="kicker">Brown ’28</span>
-    <div class="nav-links">
-      <a href="#work">Work</a><a href="#record">Record</a><a href="#contact">Contact</a>
-    </div>
+<header class="top">
+  <a class="name" href="#top">Thomas Lin</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#record">Competitions</a><a href="#contact">Contact</a>
   </nav>
-  <div class="hero-type wrap">
-    <h1 class="wordmark" data-reveal>Thomas Lin</h1>
-    <p class="tagline" data-reveal>Software, machine learning infrastructure and applied geospatial ML.</p>
-  </div>
-  <p class="cue kicker" id="cue" aria-hidden="true">Move the cursor</p>
 </header>
 
 <main>
 
-<section class="facts wrap" aria-label="In brief">
-  <div class="fact" data-reveal>
-    <h2 class="kicker">Studying</h2>
-    <p>Applied mathematics + computer science and geophysics</p>
-  </div>
-  <div class="fact" data-reveal>
-    <h2 class="kicker">Worked at</h2>
-    <ul class="jobs">
-      <li><b>RWE</b><span class="yr">2026</span><span class="role">Machine learning infrastructure, deep learning, NLP and wind energy modeling</span></li>
-      <li><b>Kumi Analytics</b><span class="yr">2025</span><span class="role">Geospatial machine learning, foundation models and geospatial software</span></li>
-      <li><b>Wilhelmus Lab</b><span class="yr">2025</span><span class="role">Ice floe tracking, automation and algorithms</span></li>
-      <li><b>AceLX <span class="job-title">Founding engineer</span></b><span class="yr">2024</span><span class="role">RAG and software engineering</span></li>
-    </ul>
-  </div>
+<section class="intro">
+  <h1>Thomas Lin <span>works on software, machine learning infrastructure and applied geospatial ML.</span></h1>
+  <p>Studying applied mathematics + computer science and geophysics at Brown, class of ’28.</p>
 </section>
 
-<div id="work">
+<section id="work" aria-labelledby="h-work">
+  <h2 class="label" id="h-work">Work</h2>
+  <ul class="rows">
+    <li><span class="what">RWE</span><span class="when">2026</span>
+      <span class="desc">Machine learning infrastructure, deep learning, NLP and wind energy modeling</span></li>
+    <li><span class="what">Kumi Analytics</span><span class="when">2025</span>
+      <span class="desc">Geospatial machine learning, foundation models and geospatial software</span></li>
+    <li><span class="what">Wilhelmus Lab</span><span class="when">2025</span>
+      <span class="desc">Ice floe tracking, automation and algorithms</span></li>
+    <li><span class="what">AceLX <span class="aside">Founding engineer</span></span><span class="when">2024</span>
+      <span class="desc">RAG and software engineering</span></li>
+  </ul>
+</section>
 
-  <article class="proj wrap" aria-labelledby="p2">
-    <aside class="rail" data-reveal>
-      <span class="idx">01</span>
-      <span class="kicker">Cloud raster IO</span>
-      <ul class="stack">
-        <li>C++ core</li><li>Python library</li><li>Open source</li>
-      </ul>
+<section id="projects" aria-labelledby="h-projects">
+  <h2 class="label" id="h-projects">Projects</h2>
+
+  <article class="project" aria-labelledby="p1">
+    <header>
+      <h3 id="p1">GeoRange IO</h3>
       <p class="links"><a href="https://github.com/thomaslin312/georange-io">Source</a><a href="https://pypi.org/project/georange-io/">PyPI</a></p>
-    </aside>
-    <div class="body">
-      <h2 class="title" id="p2" data-reveal>GeoRange IO</h2>
-      <p class="lede" data-reveal>Reads remote cloud-optimised GeoTIFFs along a shape instead of a bounding box.</p>
-      <div class="prose" data-reveal>
-        <p>If what you want is a flight path, a transmission corridor, or a river, a bounding box is mostly bytes you paid for and threw away. This plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and decodes DEFLATE partially from indexed mid-stream checkpoints.</p>
-        <p>Against tuned GDAL on live AWS Sentinel-2: 51% fewer bytes over the wire, 89% with precomputed indexes, 2.7× faster single-threaded and 15× in parallel — and byte-identical output across more than 15,000 reads, which was the part worth proving.</p>
-      </div>
-    </div>
-    <figure class="panel" data-reveal>
+    </header>
+    <p class="lede">Reads remote cloud-optimised GeoTIFFs along a shape instead of a bounding box.</p>
+    <p>If what you want is a flight path, a transmission corridor, or a river, a bounding box is mostly bytes you paid for and threw away. This plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and decodes DEFLATE partially from indexed mid-stream checkpoints.</p>
+    <p>Against tuned GDAL on live AWS Sentinel-2: 51% fewer bytes over the wire, 89% with precomputed indexes, 2.7× faster single-threaded and 15× in parallel — and byte-identical output across more than 15,000 reads, which was the part worth proving.</p>
+    <p class="tags">C++ core · Python library · Open source</p>
+    <figure>
       <canvas id="tileCanvas" aria-label="Draw a route across a tiled raster to compare bytes fetched"></canvas>
+      <figcaption>
+        <div class="readout is-empty" id="tileReadout">
+          <p class="sentence" aria-live="polite">
+            <span class="if-empty">Trace a route to compare what each read fetches.</span>
+            <span class="if-full">A bounding box pulls <b class="a"><span id="bboxBytes">—</span>&thinsp;MB</b>;
+            the corridor needs <b><span id="corrBytes">—</span>&thinsp;MB</b> —
+            <b><span id="savedPct">—</span></b> less over the wire.</span>
+          </p>
+          <div class="controls">
+            <button type="button" class="btn" id="tileDemo">Draw a river</button>
+            <button type="button" class="btn" id="tileReset">Clear</button>
+          </div>
+        </div>
+        <p class="note">Drag across the tiles. Red is what a bounding-box read pulls down; grey is what the corridor needs.</p>
+      </figcaption>
     </figure>
-    <div class="readout is-empty" id="tileReadout">
-      <p class="sentence" aria-live="polite">
-        <span class="if-empty">Trace a route to compare what each read fetches.</span>
-        <span class="if-full">A bounding box pulls <span class="n a"><span id="bboxBytes">—</span></span>&thinsp;MB;
-        the corridor needs <span class="n"><span id="corrBytes">—</span></span>&thinsp;MB —
-        <span class="n"><span id="savedPct">—</span></span> less over the wire.</span>
-      </p>
-      <div class="control control-row">
-        <button type="button" class="textbtn" id="tileDemo">Draw a river</button>
-        <button type="button" class="textbtn" id="tileReset">Clear</button>
-      </div>
-    </div>
-    <p class="hint"><span class="on-hover">Drag across the tiles. Amber is what a bounding-box read pulls down; white is what the corridor needs.</span><span class="on-touch">Drag across the tiles. Amber is what a bounding-box read pulls; white is what the corridor needs.</span></p>
   </article>
 
-  <article class="proj wrap" aria-labelledby="p1">
-    <aside class="rail" data-reveal>
-      <span class="idx">02</span>
-      <span class="kicker">Flood risk</span>
-      <ul class="stack">
-        <li>Python, numba</li><li>FastAPI, PostGIS</li><li>Docker Compose</li>
-      </ul>
+  <article class="project" aria-labelledby="p2">
+    <header>
+      <h3 id="p2">floodline</h3>
       <p class="links"><a href="https://floodline.app">Live demo</a><a href="https://github.com/thomaslin312/floodline">Source</a></p>
-    </aside>
-    <div class="body">
-      <h2 class="title" id="p1" data-reveal>floodline</h2>
-      <p class="lede" data-reveal>A lidar DEM and a single river-gauge reading in; flood extent, depth, and expected loss out.</p>
-      <div class="prose" data-reveal>
-        <p>Stage is routed through the terrain with a HAND formulation in a numba core, then depth becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
-        <p>Validated across 16 watersheds nationally against 1,287 surveyed high-water marks. Terrain routing runs sub-second; fetching the DEM is what actually costs time, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
-      </div>
-    </div>
-    <figure class="panel" data-reveal>
-      <canvas id="floodCanvas" aria-label="Whiteoak Bayou in Houston, flooding as discharge at the gauge rises"></canvas>
+    </header>
+    <p class="lede">A lidar DEM and a single river-gauge reading in; flood extent, depth, and expected loss out.</p>
+    <p>Stage is routed through the terrain with a HAND formulation in a numba core, then depth becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
+    <p>Validated across 16 watersheds nationally against 1,287 surveyed high-water marks. Terrain routing runs sub-second; fetching the DEM is what actually costs time, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
+    <p class="tags">Python, numba · FastAPI, PostGIS · Docker Compose</p>
+    <figure>
+      <canvas id="floodCanvas" class="map" aria-label="Whiteoak Bayou in Houston, flooding as discharge at the gauge rises"></canvas>
+      <figcaption>
+        <div class="readout">
+          <p class="sentence" aria-live="polite">
+            At <b><span id="multVal">1.00×</span></b> Harvey’s peak
+            (<b><span id="qVal">1,433</span>&thinsp;m³/s</b>), <b><span id="areaVal">117</span>&thinsp;km²</b> floods,
+            <b class="a"><span id="bldVal">23,913</span></b> structures take water above the floor,
+            and modelled damage is <b class="a"><span id="lossVal">$7.9B</span></b>.
+          </p>
+          <label class="controls"><span>Discharge</span>
+            <input type="range" id="stage" min="0" max="300" value="100"></label>
+        </div>
+        <p class="note"><span class="on-hover">Move the cursor up the map to raise discharge from nothing to three times the Harvey peak.</span><span class="on-touch">Drag the slider to raise discharge from nothing to three times the Harvey peak.</span>
+          Whiteoak Bayou, Houston: 3DEP 10&thinsp;m lidar, HAND with per-reach rating curves, NSI structures and USACE depth–damage curves, straight from the model. The damage total has not been validated.</p>
+      </figcaption>
     </figure>
-    <div class="readout">
-      <p class="sentence" aria-live="polite">
-        At <span class="n"><span id="multVal">1.00×</span></span> Harvey’s peak
-        (<span class="n"><span id="qVal">1,433</span></span>&thinsp;m³/s), <span class="n"><span id="areaVal">117</span></span>&thinsp;km² floods,
-        <span class="n a"><span id="bldVal">23,913</span></span> structures take water above the floor,
-        and modelled damage is <span class="n a"><span id="lossVal">$7.9B</span></span>.
-      </p>
-      <label class="control"><span class="kicker">Discharge</span>
-        <input type="range" id="stage" min="0" max="300" value="100"></label>
-    </div>
-    <p class="hint"><span class="on-hover">Move the cursor up the map to raise discharge from nothing to three times the Harvey peak.</span><span class="on-touch">Drag the slider to raise discharge from nothing to three times the Harvey peak.</span>
-      Whiteoak Bayou, Houston: 3DEP 10&thinsp;m lidar, HAND with per-reach rating curves, NSI structures and USACE depth–damage curves, straight from the model. The damage total has not been validated.</p>
   </article>
 
-  <article class="proj wrap" aria-labelledby="p3">
-    <aside class="rail" data-reveal>
-      <span class="idx">03</span>
-      <span class="kicker">Physics-informed ML</span>
-      <ul class="stack">
-        <li>Residual diffusion</li><li>ERA5 → HRRR</li><li>Slurm, Oscar</li>
-      </ul>
-    </aside>
-    <div class="body">
-      <h2 class="title" id="p3" data-reveal>Tail-weighted downscaling</h2>
-      <p class="lede" data-reveal>State-of-the-art weather models are trained for the average day, so they miss the extremes that matter most.</p>
-      <div class="prose" data-reveal>
-        <p>A physics-informed approach: a two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5). Extreme-event CRPS, which scores the whole predicted distribution against what was observed, improves 7%, from 0.858 to 0.799, for a deliberate cost in overall RMSE (1.31 to 1.48&thinsp;K).</p>
-      </div>
-    </div>
-    <figure class="panel panel-chart" data-reveal>
+  <article class="project" aria-labelledby="p3">
+    <header>
+      <h3 id="p3">Tail-weighted downscaling</h3>
+    </header>
+    <p class="lede">State-of-the-art weather models are trained for the average day, so they miss the extremes that matter most.</p>
+    <p>A physics-informed approach: a two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5). Extreme-event CRPS, which scores the whole predicted distribution against what was observed, improves 7%, from 0.858 to 0.799, for a deliberate cost in overall RMSE (1.31 to 1.48&thinsp;K).</p>
+    <p class="tags">Residual diffusion · ERA5 → HRRR · Slurm, Oscar</p>
+    <figure>
       <canvas id="tailCanvas" aria-label="Standard and tail-weighted models compared: extreme-event CRPS falls, overall RMSE rises"></canvas>
+      <figcaption>
+        <div class="readout">
+          <p class="sentence" aria-live="polite">
+            The <span id="modelVal">tail-weighted</span> model scores
+            <b><span id="crpsVal">0.799</span></b> CRPS on the hottest 5% of cells and
+            <b class="a"><span id="rmseVal">1.48</span>&thinsp;K</b> RMSE overall.
+          </p>
+          <div class="controls">
+            <button type="button" class="btn" id="modelStd">Standard</button>
+            <button type="button" class="btn" id="modelTail">Tail-weighted</button>
+          </div>
+        </div>
+        <p class="note"><span class="on-hover">Hover either side of the chart to compare the two models.</span><span class="on-touch">Tap either side of the chart to compare the two models.</span> Both numbers are measured on the same evaluation set; nothing between the two points is interpolated.</p>
+      </figcaption>
     </figure>
-    <div class="readout">
-      <p class="sentence" aria-live="polite">
-        The <span id="modelVal">tail-weighted</span> model scores
-        <span class="n"><span id="crpsVal">0.799</span></span> CRPS on the hottest 5% of cells and
-        <span class="n a"><span id="rmseVal">1.48</span></span>&thinsp;K RMSE overall.
-      </p>
-      <div class="control control-row">
-        <button type="button" class="textbtn" id="modelStd">Standard</button>
-        <button type="button" class="textbtn" id="modelTail">Tail-weighted</button>
-      </div>
-    </div>
-    <p class="hint"><span class="on-hover">Hover either side of the chart to compare the two models.</span><span class="on-touch">Tap either side of the chart to compare the two models.</span> Both numbers are measured on the same evaluation set; nothing between the two points is interpolated.</p>
   </article>
-
-</div>
-
-<section class="record wrap" id="record" aria-labelledby="rec">
-  <aside class="rail" data-reveal>
-    <span class="idx">04</span>
-    <h2 class="kicker" id="rec">Competitions</h2>
-  </aside>
-  <ol class="awards">
-    <li data-reveal><span class="what">International Geography Olympiad</span> <span class="place">Gold medal · 4th place</span></li>
-    <li data-reveal><span class="what">AWS DeepRacer</span> <span class="place">World runner-up</span></li>
-    <li data-reveal><span class="what">MIT Energy and Climate Hack</span> <span class="place">Winner</span></li>
-    <li data-reveal><span class="what">Intercollegiate Poker Championship</span> <span class="place">Champion</span></li>
-    <li data-reveal><span class="what">Australian Mathematics Olympiad</span> <span class="place">Honourable mention</span></li>
-  </ol>
 </section>
 
-<section class="contact wrap" id="contact" aria-labelledby="cta">
-  <h2 class="closing" id="cta" data-reveal>Get in touch.</h2>
-  <p class="contact-links" data-reveal>
-    <a href="mailto:thomas_lin@brown.edu">Email</a>
+<section id="record" aria-labelledby="h-record">
+  <h2 class="label" id="h-record">Competitions</h2>
+  <ul class="rows">
+    <li><span class="what">International Geography Olympiad</span><span class="when">Gold medal · 4th place</span></li>
+    <li><span class="what">AWS DeepRacer</span><span class="when">World runner-up</span></li>
+    <li><span class="what">MIT Energy and Climate Hack</span><span class="when">Winner</span></li>
+    <li><span class="what">Intercollegiate Poker Championship</span><span class="when">Champion</span></li>
+    <li><span class="what">Australian Mathematics Olympiad</span><span class="when">Honourable mention</span></li>
+  </ul>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <h2 class="label" id="h-contact">Contact</h2>
+  <p class="contact">
+    <a href="mailto:thomas_lin@brown.edu">thomas_lin@brown.edu</a>
     <a href="https://github.com/thomaslin312">GitHub</a>
     <a href="https://www.linkedin.com/in/thomaslin312">LinkedIn</a>
   </p>
 </section>
 
 </main>
-
-<footer class="foot wrap">
-  <span class="kicker">Drawn live in the browser</span>
-  <a class="kicker" href="#top">Back to top</a>
-</footer>
+</div>
 
 <script src="js/lib.js" defer></script>
-<script src="js/field.js" defer></script>
 <script src="js/flood.js" defer></script>
 <script src="js/tiles.js" defer></script>
 <script src="js/chart.js" defer></script>

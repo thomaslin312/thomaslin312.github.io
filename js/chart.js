@@ -1,6 +1,6 @@
 /* Tail-weight comparison.
    Two measured models, nothing interpolated between them: standard diffusion (λ=0) and the
-   tail-weighted loss (λ=5, k=5). White is CRPS on the hottest 5% of cells (falls), amber dashed
+   tail-weighted loss (λ=5, k=5). Black is CRPS on the hottest 5% of cells (falls), red dashed
    is RMSE over all cells (rises), each on its own axis. Hovering a side selects that model. */
 function initChart(cv,ui){
   const MODELS=[
@@ -11,23 +11,23 @@ function initChart(cv,ui){
 
   function resize(){
     const w=cv.getBoundingClientRect().width;
-    const f=fitVector(cv,Math.max(260,Math.min(360,Math.round(w*(w<520?.78:.34)))));
+    const f=fitVector(cv,Math.max(260,Math.min(340,Math.round(w*(w<520?.78:.42)))));
     ctx=f.ctx;W=f.W;H=f.H;render();
   }
 
   function render(){
     const narrow=W<520;
-    const pad={l:narrow?44:64,r:narrow?44:64,t:40,b:36},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+    const pad={l:narrow?40:48,r:narrow?40:48,t:40,b:36},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
     ctx.clearRect(0,0,W,H);
     const X=i=>pad.l+iw*(narrow?.18+.64*i:.22+.56*i);
     const Yc=v=>pad.t+ih*(1-(v-.78)/.10);          // CRPS axis, 0.78–0.88
     const Yr=v=>pad.t+ih*(1-(v-1.25)/.25);         // RMSE axis, 1.25–1.50 K
 
-    ctx.strokeStyle="rgba(242,242,240,.07)";ctx.lineWidth=1;ctx.beginPath();
+    ctx.strokeStyle=INK.line;ctx.lineWidth=1;ctx.beginPath();
     for(let i=0;i<=4;i++){const y=Math.round(pad.t+ih*i/4)+.5;ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+iw,y);}
     ctx.stroke();
 
-    ctx.font="10px "+FONT.mono;ctx.fillStyle="#5A5A57";
+    ctx.font="11px "+FONT;ctx.fillStyle=INK.dim;
     ctx.textAlign="right";
     for(let i=0;i<=4;i++)ctx.fillText((.88-.025*i).toFixed(3),pad.l-10,pad.t+ih*i/4+3);
     ctx.textAlign="left";
@@ -36,11 +36,11 @@ function initChart(cv,ui){
     // model columns
     MODELS.forEach((m,i)=>{
       const x=Math.round(X(i))+.5;
-      ctx.strokeStyle=i===sel?"rgba(242,242,240,.35)":"rgba(242,242,240,.12)";
+      ctx.strokeStyle=i===sel?"#BDBDBD":"#DCDCDC";
       ctx.setLineDash(i===sel?[]:[2,4]);
       ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ih);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle=i===sel?INK.fg:INK.dim;ctx.textAlign="center";ctx.font="10px "+FONT.mono;
-      ctx.fillText((narrow?"λ="+m.lam:m.name.toUpperCase()+"  λ="+m.lam),X(i),H-12);
+      ctx.fillStyle=i===sel?INK.fg:INK.dim;ctx.textAlign="center";ctx.font=(i===sel?"500 ":"")+"12px "+FONT;
+      ctx.fillText((narrow?"λ = "+m.lam:m.name+", λ = "+m.lam),X(i),H-12);
     });
 
     function slope(key,Y,col,dash){
@@ -50,12 +50,12 @@ function initChart(cv,ui){
         ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(i),Y(m[key]),i===sel?4:3,0,7);ctx.fill();
       });
     }
-    slope("rmse",Yr,"rgba(217,154,43,.9)",[4,4]);
-    slope("crps",Yc,"rgba(242,242,240,.95)");
+    slope("rmse",Yr,INK.accent,[4,4]);
+    slope("crps",Yc,INK.fg);
 
-    ctx.font="10px "+FONT.mono;ctx.textAlign="left";
-    ctx.fillStyle=INK.fg;ctx.fillText("EXTREME CRPS",pad.l,pad.t-18);
-    ctx.textAlign="right";ctx.fillStyle=INK.amber;ctx.fillText("OVERALL RMSE (K)",pad.l+iw,pad.t-18);
+    ctx.font="500 12px "+FONT;ctx.textAlign="left";
+    ctx.fillStyle=INK.fg;ctx.fillText("Extreme CRPS",0,pad.t-20);
+    ctx.textAlign="right";ctx.fillStyle=INK.accent;ctx.fillText("Overall RMSE (K)",W,pad.t-20);
 
     const m=MODELS[sel];
     ui.model.textContent=m.name.toLowerCase();
