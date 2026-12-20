@@ -48,7 +48,7 @@ a{color:var(--fg);text-decoration:underline;text-decoration-color:#BDBDBD;text-d
 a:hover{text-decoration-color:currentColor}
 
 .page{max-width:calc(var(--page) + 2*var(--pad));margin-inline:auto;padding:0 var(--pad) var(--sec)}
-section{scroll-margin-top:24px}
+section,.project{scroll-margin-top:68px}
 section+section{margin-top:var(--sec)}
 
 /* ---------- blocks ---------- */
@@ -64,7 +64,8 @@ section+section{margin-top:var(--sec)}
 .heading{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.03em;color:var(--fg);margin-bottom:20px}
 
 /* ---------- top ---------- */
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:24px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding-block:18px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .top a{text-decoration:none}
 .name{font-weight:600;color:var(--fg)}
 .top nav{display:flex;gap:20px;font-size:14px}
@@ -78,6 +79,7 @@ section+section{margin-top:var(--sec)}
   font-size:clamp(32px,4.7vw,58px);font-weight:600;line-height:1.05;letter-spacing:-.04em;
   color:var(--fg);max-width:15em;
 }
+.intro h1{text-wrap:balance}
 .intro h1 span{color:#9A9A9A}
 .study,.dark{display:flex;flex-direction:column;gap:8px}
 .study .big,.contact{margin-top:auto}
@@ -95,14 +97,27 @@ section+section{margin-top:var(--sec)}
 .cols-4 .card .when{margin-bottom:0;padding-bottom:40px}
 
 /* ---------- projects ---------- */
-.project{display:grid;gap:var(--in)}
+.project{display:grid;gap:var(--gap)}
+.project-head{padding-bottom:calc(var(--in) - var(--gap))}
 .project-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:start}
+.project .label{margin-bottom:10px}
 .project h3{font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.05;letter-spacing:-.035em;color:var(--fg)}
 .lede{margin-top:14px;font-size:17px;line-height:1.4;font-weight:500;color:var(--fg);max-width:30em}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags li{font-size:12px;font-weight:500;line-height:1;color:var(--fg);background:var(--bg);padding:7px 9px}
-.links{display:flex;gap:18px;margin-top:18px;font-size:14px;font-weight:500}
-.links a::after{content:" ↗";color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;font-size:14px;font-weight:500}
+.links a{line-height:1;padding:12px 14px;background:var(--bg);text-decoration:none;transition:background .15s,color .15s}
+.links a:first-child,.links a:hover{background:var(--fg);color:#fff}
+.links a::after{content:" ↗";opacity:.6}
+
+/* headline numbers: one white block each */
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap)}
+.stats li{background:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.stats b{font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--fg);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats span{font-size:13px;line-height:1.4;color:var(--text)}
+.stats .cost b{color:var(--accent)}
+.prose{padding-top:26px;text-wrap:pretty}
 .prose p+p{margin-top:12px}
 
 .demo{background:var(--bg);padding:20px}
@@ -144,16 +159,27 @@ input[type=range]::-webkit-slider-thumb{
 input[type=range]::-moz-range-track{height:4px;background:var(--line)}
 input[type=range]::-moz-range-thumb{width:12px;height:20px;border-radius:0;background:var(--fg);border:0}
 
+/* ---------- foot ---------- */
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:var(--sec);padding:var(--in);background:var(--block);
+  font-size:14px;font-weight:500;color:var(--fg)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
 /* ---------- tablet ---------- */
 @media (max-width:960px){
   .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .project-head{grid-template-columns:minmax(0,1fr)}
+  .prose{padding-top:0}
 }
 
 /* ---------- phone ---------- */
 @media (max-width:700px){
-  .top{padding:16px 8px}
+  .top{padding:14px 8px}
+  .stats{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats li{padding:14px 16px}
+  .stats li:last-child:nth-child(odd){grid-column:1/-1}
+  .stats.wide{grid-template-columns:minmax(0,1fr)}
   .top nav{gap:14px;font-size:13px}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
   .intro{grid-row:auto;min-height:300px;padding:var(--in)}

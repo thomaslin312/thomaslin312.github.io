@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thomas Lin</title>
-<meta name="description" content="Thomas Lin — software, machine learning infrastructure and applied geospatial ML.">
+<meta name="description" content="Thomas Lin builds machine learning infrastructure and geospatial software: cloud raster IO, flood risk modelling and weather downscaling. Brown ’28.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23111%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
 <header class="top">
   <a class="name" href="#top">Thomas Lin</a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#record">Competitions</a><a href="#contact">Contact</a>
+    <a href="#work">Experience</a><a href="#projects">Projects</a><a href="#record">Competitions</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -25,11 +25,11 @@
 
 <section class="grid hero">
   <div class="block intro">
-    <h1>Thomas Lin <span>works on software, machine learning infrastructure and applied geospatial ML.</span></h1>
+    <h1>Thomas Lin <span>builds machine learning infrastructure and geospatial software.</span></h1>
   </div>
   <div class="block study">
     <h2 class="label">Studying</h2>
-    <p>Applied mathematics + computer science and geophysics</p>
+    <p>Applied mathematics–computer science and geophysics</p>
     <p class="big">Brown ’28</p>
   </div>
   <div class="block dark" id="contact">
@@ -43,7 +43,7 @@
 </section>
 
 <section id="work" aria-labelledby="h-work">
-  <h2 class="heading" id="h-work">Work</h2>
+  <h2 class="heading" id="h-work">Experience</h2>
   <ul class="grid cols-4">
     <li class="block card"><span class="when">2026</span><h3>RWE</h3><p>Machine learning infrastructure, deep learning, NLP and wind energy modeling</p></li>
     <li class="block card"><span class="when">2025</span><h3>Kumi Analytics</h3><p>Geospatial machine learning, foundation models and geospatial software</p></li>
@@ -58,16 +58,23 @@
   <article class="block project" aria-labelledby="p1">
     <div class="project-head">
       <div>
+        <p class="label">01 · Cloud raster IO</p>
         <h3 id="p1">GeoRange IO</h3>
         <p class="lede">Reads remote cloud-optimised GeoTIFFs along a shape instead of a bounding box.</p>
         <ul class="tags"><li>C++ core</li><li>Python library</li><li>Open source</li></ul>
         <p class="links"><a href="https://github.com/thomaslin312/georange-io">Source</a><a href="https://pypi.org/project/georange-io/">PyPI</a></p>
       </div>
       <div class="prose">
-        <p>If what you want is a flight path, a transmission corridor, or a river, a bounding box is mostly bytes you paid for and threw away. This plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and decodes DEFLATE partially from indexed mid-stream checkpoints.</p>
-        <p>Against tuned GDAL on live AWS Sentinel-2: 51% fewer bytes over the wire, 89% with precomputed indexes, 2.7× faster single-threaded and 15× in parallel — and byte-identical output across more than 15,000 reads, which was the part worth proving.</p>
+        <p>If what you want is a flight path, a transmission corridor or a river, a bounding box is mostly bytes you paid for and threw away. GeoRange IO plans a request set for the actual geometry, coalesces it into HTTP byte ranges, and partially decodes DEFLATE from indexed mid-stream checkpoints.</p>
+        <p>Benchmarked against tuned GDAL on live AWS Sentinel-2 imagery. The output is byte-identical across more than 15,000 reads, which was the part worth proving.</p>
       </div>
     </div>
+    <ul class="stats">
+      <li><b>51%</b><span>fewer bytes over the wire</span></li>
+      <li><b>89%</b><span>fewer with precomputed indexes</span></li>
+      <li><b>2.7×</b><span>faster single-threaded</span></li>
+      <li><b>15×</b><span>faster in parallel</span></li>
+    </ul>
     <figure class="demo">
       <canvas id="tileCanvas" aria-label="Draw a route across a tiled raster to compare bytes fetched"></canvas>
       <figcaption>
@@ -90,16 +97,22 @@
   <article class="block project" aria-labelledby="p2">
     <div class="project-head">
       <div>
+        <p class="label">02 · Flood risk</p>
         <h3 id="p2">floodline</h3>
-        <p class="lede">A lidar DEM and a single river-gauge reading in; flood extent, depth, and expected loss out.</p>
+        <p class="lede">A lidar DEM and a single river-gauge reading in; flood extent, depth and expected loss out.</p>
         <ul class="tags"><li>Python, numba</li><li>FastAPI, PostGIS</li><li>Docker Compose</li></ul>
         <p class="links"><a href="https://floodline.app">Live demo</a><a href="https://github.com/thomaslin312/floodline">Source</a></p>
       </div>
       <div class="prose">
-        <p>Stage is routed through the terrain with a HAND formulation in a numba core, then depth becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
-        <p>Validated across 16 watersheds nationally against 1,287 surveyed high-water marks. Terrain routing runs sub-second; fetching the DEM is what actually costs time, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
+        <p>River stage is routed through the terrain with a HAND (height above nearest drainage) formulation in a numba core. Depth then becomes dollars through USACE/HAZUS and JRC depth–damage curves, with a Monte Carlo uncertainty budget carried all the way to the final figure.</p>
+        <p>Fetching the DEM is what actually costs time, not the routing, which is why the service is synchronous with no job queue. Self-hosted on a Mac mini behind a Cloudflare tunnel.</p>
       </div>
     </div>
+    <ul class="stats">
+      <li><b>16</b><span>watersheds validated nationally</span></li>
+      <li><b>1,287</b><span>surveyed high-water marks checked against</span></li>
+      <li><b>&lt;1&thinsp;s</b><span>terrain routing per run</span></li>
+    </ul>
     <figure class="demo">
       <canvas id="floodCanvas" class="map" aria-label="Whiteoak Bayou in Houston, flooding as discharge at the gauge rises"></canvas>
       <figcaption>
@@ -121,15 +134,21 @@
   <article class="block project" aria-labelledby="p3">
     <div class="project-head">
       <div>
+        <p class="label">03 · Physics-informed ML</p>
         <h3 id="p3">Tail-weighted downscaling</h3>
         <p class="lede">State-of-the-art weather models are trained for the average day, so they miss the extremes that matter most.</p>
         <ul class="tags"><li>Residual diffusion</li><li>ERA5 → HRRR</li><li>Slurm, Oscar</li></ul>
-        
       </div>
       <div class="prose">
-        <p>A physics-informed approach: a two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5). Extreme-event CRPS, which scores the whole predicted distribution against what was observed, improves 7%, from 0.858 to 0.799, for a deliberate cost in overall RMSE (1.31 to 1.48&thinsp;K).</p>
+        <p>A two-stage residual diffusion model downscales ERA5 temperature to HRRR resolution over central Oklahoma, trained with a loss weighted toward the tails of the distribution (λ=5, k=5).</p>
+        <p>CRPS scores the whole predicted distribution against what was observed. On extreme events it improves by 7%, for a deliberate cost in overall RMSE.</p>
       </div>
     </div>
+    <ul class="stats wide">
+      <li><b>7%</b><span>better CRPS on extreme events</span></li>
+      <li><b>0.858 → 0.799</b><span>extreme-event CRPS, standard to tail-weighted</span></li>
+      <li class="cost"><b>1.31 → 1.48&thinsp;K</b><span>overall RMSE, the price paid for it</span></li>
+    </ul>
     <figure class="demo">
       <canvas id="tailCanvas" aria-label="Standard and tail-weighted models compared: extreme-event CRPS falls, overall RMSE rises"></canvas>
       <figcaption>
@@ -163,6 +182,11 @@
 </section>
 
 </main>
+
+<footer class="foot">
+  <span>Thomas Lin · Brown ’28</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
 </div>
 
 <script src="js/lib.js" defer></script>
