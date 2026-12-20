@@ -56,9 +56,6 @@ section+section{margin-top:var(--sec)}
 .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .block{background:var(--block);padding:var(--in);min-width:0}
-.block.dark{background:var(--fg);color:#fff}
-.block.dark a{color:#fff;text-decoration-color:#666}
-.block.dark .label{color:#9A9A9A}
 
 .label{font-size:13px;font-weight:500;color:var(--mute)}
 .heading{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.03em;color:var(--fg);margin-bottom:20px}
@@ -81,11 +78,14 @@ section+section{margin-top:var(--sec)}
 }
 .intro h1{text-wrap:balance}
 .intro h1 span{color:#9A9A9A}
-.study,.dark{display:flex;flex-direction:column;gap:8px}
+.study,.reach{display:flex;flex-direction:column;gap:8px}
 .study .big,.contact{margin-top:auto}
 .study p{color:var(--fg);max-width:26ch}
 .study .big{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;padding-top:24px}
-.contact{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:17px;font-weight:500;padding-top:24px}
+.contact{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500;padding-top:24px}
+.contact a{line-height:1;padding:12px 14px;background:var(--bg);text-decoration:none;transition:background .15s,color .15s}
+.contact a:hover{background:var(--fg);color:#fff}
+.contact a:first-child{flex-basis:100%}
 
 /* ---------- cards: work, competitions ---------- */
 .card{display:flex;flex-direction:column;min-height:176px}
