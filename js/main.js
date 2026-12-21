@@ -41,20 +41,20 @@ initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("gl
   draw();
 })();
 
-/* Listening line: the latest track from Last.fm (which mirrors Spotify). Until a username and
-   read-only API key are filled in, or if the lookup fails, the text in the page stays as it is. */
+/* Listening line: the latest track from ListenBrainz (which mirrors Spotify; public, no key).
+   Until a username is filled in, or if the lookup fails, the text in the page stays as it is. */
 (function(){
-  const LASTFM={user:"",key:""};
-  const row=$("listening");if(!row||!LASTFM.user||!LASTFM.key)return;
-  const url="https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&limit=1&format=json&user="+
-    encodeURIComponent(LASTFM.user)+"&api_key="+encodeURIComponent(LASTFM.key);
-  const load=()=>fetch(url).then(r=>r.ok?r.json():null).then(j=>{
-    let t=j&&j.recenttracks&&j.recenttracks.track;if(Array.isArray(t))t=t[0];
-    const name=t&&t.name,artist=t&&t.artist&&t.artist["#text"];if(!name)return;
-    const live=!!(t["@attr"]&&t["@attr"].nowplaying==="true");
+  const USER="";
+  const row=$("listening");if(!row||!USER)return;
+  const base="https://api.listenbrainz.org/1/user/"+encodeURIComponent(USER)+"/";
+  const first=u=>fetch(base+u).then(r=>r.ok?r.json():null).then(j=>{
+    const l=j&&j.payload&&j.payload.listens;return l&&l[0]&&l[0].track_metadata||null;});
+  const show=(t,live)=>{
+    if(!t||!t.track_name)return;
     row.querySelector("dt").textContent=live?"Currently listening to":"Last listened to";
     const dd=row.querySelector("dd"),sm=document.createElement("small");
-    dd.textContent=name;if(artist){sm.textContent=artist;dd.appendChild(sm);}
-  }).catch(()=>{});
+    dd.textContent=t.track_name;if(t.artist_name){sm.textContent=t.artist_name;dd.appendChild(sm);}
+  };
+  const load=()=>first("playing-now").then(t=>t?show(t,true):first("listens?count=1").then(t=>show(t,false))).catch(()=>{});
   load();setInterval(()=>{if(!document.hidden)load();},60000);
 })();
