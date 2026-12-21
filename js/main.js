@@ -44,7 +44,7 @@ initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("gl
 /* Listening line: the latest track from ListenBrainz (which mirrors Spotify; public, no key).
    Until a username is filled in, or if the lookup fails, the text in the page stays as it is. */
 (function(){
-  const USER="";
+  const USER="thomaslin312";
   const row=$("listening");if(!row||!USER)return;
   const base="https://api.listenbrainz.org/1/user/"+encodeURIComponent(USER)+"/";
   const first=u=>fetch(base+u).then(r=>r.ok?r.json():null).then(j=>{
