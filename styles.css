@@ -84,7 +84,13 @@ section+section{margin-top:var(--gap)}
 }
 /* ---------- top ---------- */
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-  padding-block:18px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  padding-block:18px;background:var(--bg);border-bottom:1px solid var(--line)}
+/* framed sheet: the page runs the full width of the window, and the header's rule is the sheet's top edge so the frame stays closed while scrolling */
+@media (min-width:1240px){
+  .page{max-width:none;padding-inline:calc(var(--pad) + 34px)}
+  .top{margin-inline:-34px;padding-inline:34px;border-bottom:2px solid var(--fg)}
+  .sheet{border-top:0}
+}
 .top a{text-decoration:none}
 .name{font-weight:500;color:var(--fg)}
 .top nav{display:flex;gap:20px;font-size:14px}
@@ -99,11 +105,11 @@ section+section{margin-top:var(--gap)}
 #globe{aspect-ratio:1;cursor:grab;touch-action:pan-y}
 /* wide screens: the globe outgrows its block and is cropped by it, like a planet on the horizon */
 @media (min-width:961px){
-  .intro{position:relative;overflow:hidden;display:block;height:660px}
+  .intro{position:relative;overflow:hidden;display:block;height:clamp(660px,40vw,860px)}
   .intro-text{position:relative;z-index:1;height:100%;max-width:440px;pointer-events:none}
   .hero .intro h1{font-size:clamp(34px,3.3vw,46px);text-wrap:wrap}
   .hero .intro-text{max-width:380px}
-  #globe{position:absolute;width:960px;top:64px;left:calc(100% - 700px)}
+  #globe{position:absolute;width:clamp(960px,60vw,1320px);top:64px;left:calc(100% - clamp(700px,44vw,960px))}
 }
 #globe.on-pin{cursor:pointer}
 #globe.is-dragging{cursor:grabbing}
