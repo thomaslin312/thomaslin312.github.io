@@ -40,3 +40,21 @@ initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("gl
   });
   draw();
 })();
+
+/* Listening line: the latest track from Last.fm (which mirrors Spotify). Until a username and
+   read-only API key are filled in, or if the lookup fails, the text in the page stays as it is. */
+(function(){
+  const LASTFM={user:"",key:""};
+  const row=$("listening");if(!row||!LASTFM.user||!LASTFM.key)return;
+  const url="https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&limit=1&format=json&user="+
+    encodeURIComponent(LASTFM.user)+"&api_key="+encodeURIComponent(LASTFM.key);
+  const load=()=>fetch(url).then(r=>r.ok?r.json():null).then(j=>{
+    let t=j&&j.recenttracks&&j.recenttracks.track;if(Array.isArray(t))t=t[0];
+    const name=t&&t.name,artist=t&&t.artist&&t.artist["#text"];if(!name)return;
+    const live=!!(t["@attr"]&&t["@attr"].nowplaying==="true");
+    row.querySelector("dt").textContent=live?"Currently listening to":"Last listened to";
+    const dd=row.querySelector("dd"),sm=document.createElement("small");
+    dd.textContent=name;if(artist){sm.textContent=artist;dd.appendChild(sm);}
+  }).catch(()=>{});
+  load();setInterval(()=>{if(!document.hidden)load();},60000);
+})();
