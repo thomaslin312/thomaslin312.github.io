@@ -40,3 +40,21 @@ initGlobe($("globe"),{rows:[...document.querySelectorAll("#places a")],pos:$("gl
   });
   draw();
 })();
+
+/* Listening line: the latest track from ListenBrainz (which mirrors Spotify; public, no key).
+   Until a username is filled in, or if the lookup fails, the text in the page stays as it is. */
+(function(){
+  const USER="thomaslin312";
+  const row=$("listening");if(!row||!USER)return;
+  const base="https://api.listenbrainz.org/1/user/"+encodeURIComponent(USER)+"/";
+  const first=u=>fetch(base+u).then(r=>r.ok?r.json():null).then(j=>{
+    const l=j&&j.payload&&j.payload.listens;return l&&l[0]&&l[0].track_metadata||null;});
+  const show=(t,live)=>{
+    if(!t||!t.track_name)return;
+    row.querySelector("dt").textContent=live?"Currently listening to":"Last listened to";
+    const dd=row.querySelector("dd"),sm=document.createElement("small");
+    dd.textContent=t.track_name;if(t.artist_name){sm.textContent=t.artist_name;dd.appendChild(sm);}
+  };
+  const load=()=>first("playing-now").then(t=>t?show(t,true):first("listens?count=1").then(t=>show(t,false))).catch(()=>{});
+  load();setInterval(()=>{if(!document.hidden)load();},60000);
+})();
